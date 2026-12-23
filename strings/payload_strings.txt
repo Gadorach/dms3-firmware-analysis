@@ -1,0 +1,401 @@
+482
+00286a ,&*H"
+003eee f$%Xg
+0049e5 @k%:L
+004b6a c$-x`
+004ba2 c$- `
+004d31 @J%<`
+005129 @k%8d
+0053a5 @J%<x
+0058e9 JD$-8`
+005921 JD$-8`
+005959 JD$-8`
+006bba Hp%0b
+007566 J%$HY
+0077a3 <@Mq$
+007c02 S%#Pt
+0080e2 1&-8@
+0080fe 1&-8 
+009d46 @P#Pf
+00a180 Press X to upgrade to Flash v%1X.%1X
+00a1a8 Upgrade image corrupt!
+00a1c0 Programming Flash...
+00a1d8 Erasing Flash...
+00a1f0 DO NOT TURN OFF PS2
+00a208 Upgrade complete!
+00a21b Please restart your PS2.
+00a238 Upgrade Failed: %d
+00a24c Failed at: %08X
+00a260 Erasure complete!
+00a273 Please restart your PS2.
+00a290 Erasure failed!
+00a2a0 rom0:SIO2MAN
+00a2b0 rom0:PADMAN
+00a2c0 rom0:ROMVER
+00a2d0 %s/%s/%s
+00a2e0 PS2 Version: Unknown
+00a2f8 Fatal Error
+00a308 DMS Flash Updater
+00a320 PS2 Version: %s
+00a330 DMS Hardware Version: %s
+00a349 DMS Current Flash Version: %s
+00a367 DMS Update Version: %s
+00a478 dmatadrA = 0x%X
+00a490 dmatadrB = 0x%X
+00a4a8 memsize = 0x%X
+00a4b8 curpipe = 0x%X
+00a4c8 curdmatadr = 0x%X
+00a4e0 curgiftag = 0x%X
+00a4f8 DISCONNECT
+00a508 FINDPAD
+00a518 FINDCTP1
+00a548 EXECCMD
+00a558 STABLE
+00a568 ERROR
+00a578 COMPLETE
+00a588 FAILED
+00a5b0 0123456789
+00a5c0 01234567
+00a5d0 0123456789abcdef
+00a5e8 0123456789ABCDEF
+00aa10 DMS3 Flash v1.6 BETA 2
+00aa28 IMPORTANT: This version of the DMS3 Flash software is BETA and may have bugs.
+00aa77 By upgrading your DMS3 with this software, you accept that you may experience
+00aac5 problems with the operation of your DMS3.  If you do not accept this,
+00ab0b PLEASE DO NOT PROCEED!
+00ab23 Thank you,
+00ab2e DMS Technologies
+00ae03 `J3)h#
+00ae30 9Y)s:
+00ae38 r@@`k
+00b16a 3f2dxn
+00b1ac 4hX1R
+00b335 zZi._)
+00b763 R_tq8
+00b8ae zi{]F
+00b8d7 GV~;J
+00b93c PU_gC
+00b97b n>&V.
+00baa0 8]1{$
+00baf0 YY:U.
+00bbdf A! xD
+00bc30 '+?9i\
+00bc5d |O\33
+00bf8c Jr,EW
+00c0d8 ;g[&X
+00c18d "m@ut
+00c27a ngpfd
+00c477 \Bv<t
+00c498 Y"(@P
+00c50c AwR-Ty\
+00c5e7 Q!) g
+00c6f7 x^2| 
+00c7da 02s(k
+00c856 #c?Ss
+00c975 lh5o=~
+00cc47 @K/*O?>G
+00cd09 te3$vI
+00cd6c lES9%}_
+00cde4 12@`{
+00ce2d lMA;|q
+00ce57 +!bQY?q
+00ce7b ,cr\@
+00cead g'2$Z=
+00cf48 --egc[
+00d25c C35lR@
+00d26e t3!:v
+00d543 H c^E
+00d60b &Nbf9_
+00d670 -o6QK
+00d6f7 gK;z1/
+00d723 6H=J<
+00d7b5 ByZ8)
+00d7c6 uB;E{
+00d840 QZP<?7
+00d95d r0%<J
+00da68 %,r2.-
+00da71 0Z|#=I
+00da86 C904f
+00df11 G=6FX
+00df2e f|y0v
+00e022 S7cjJ"
+00e046 g2dEJ
+00e5de <KE&=
+00e7ef @)v5i
+00ea31 anA!=W=
+00ea71 e<"m 
+00eba0 !kdtZ
+00ed57 6W,1P
+00eedb qHR3f
+00ef42 /xj:"<
+00f009  kKE 
+00f14b 7*8.8Y
+00f1f5 /WYNGn
+00f267 !{N#|
+00f466 N=^YTyl
+00f766 %Tq>!
+00f7c9 )/gD7wX
+00f885 7qt$[
+00f955 M7DB<
+00fa6b zNBuQ}
+00fb9c (c{:5
+00fc70 bLgo1g
+00fd4b KZ!SI
+00fd6e oLWI*
+00fd75 EGki*
+00fdda (ix@+
+00ffad :\SXQQOY
+00ffc4 74Nr8
+00ffd8 jobB9
+0100a8 `xD0=l
+010224 Il7oqf
+01032a mnrN#"
+01033a *~aR*!P
+01036a )(8FB
+0103b8 oIK'=/C<
+0104dd "0=31
+01059b L>VPB
+010632 ~D1*j
+010821 `*+z\
+010969 ."4XP
+010a33 98aad
+010a51 Yb\:u
+010a75 s!$Fdb
+010c5d wfL~b
+010c63 |*i-uM
+010df9 P<rm6
+010ec0 OG]rF
+0111b2 ^aQ4K
+011289 i80"|
+011292 !$rc3
+0112b5 VZoBvt
+011324 \]{LM=\4A
+0113fe j4/4e
+011509 286"cW
+011600 GVp450X
+0117e3 Q$N"q
+01197f AgED#
+0119cc N@<\E!
+011b72 \?ME\
+011be4 e3/_L
+011d33 qoWbS
+011e29 @Dn/,
+011e70 :qEh.3
+0120b8 Xw&KR
+01215d ]7c;i
+0121c9 3&s_g
+012257 4uo+W
+0122d5 FWJ]_
+012322 to}:Y
+012468  Z<|o
+012664 m%x%)
+012732 6e-<ej
+012775 >Be^2u
+0127b9 ]ub`%
+012841 \Jbbh
+012926 4d`$-
+0129f3 ~_0c)
+012a59 ZTq)"
+012b7d :2&,S
+012d01 rwAe0I
+012d2e 3P<R?
+012e99 g{Hr;
+012f12 &(K.)
+012f29 *mpuY
+012f4f ZXyeC
+0130c4 JJK&T;!X
+0130f8 n].y5
+01314c f(vLZ5
+01330a S(Dm^_
+013495 0e5Hw+
+013678 (PnL6e
+0137fd F}; k
+013b4e 9ugwW(
+013bdb 5t.%O
+013c1a *cqv2C0
+013dbd X+DF 
+013fd2 QW{MU
+014090 sDRoM
+0141e1 u^),?
+0142b3 E!0%ap
+0142c4 ?)eFI
+0144a0 %G"&b
+0149c1 vlApE
+014c2e kL`mt5$$
+014d03 icxT&
+014de8 \jhab
+014e2b uU]I3
+014e6c Lk([G
+01516f 9i2mo
+0152c0 1Jk{9
+015309 n3bh+ec
+01533c wi H+
+015357 9+'rr
+015491 =S1|x\D
+0155b1 z'g^G
+0157b5 n&</H
+01582c U=PVt
+015a24 .'@`}
+015bf4 m'lD?R
+015c09 Qx3`X
+015d24 ^xK@3
+015d6f +0S-%
+015fef i,Zi|#jL
+016061 (bL6x:
+0160b7  1$E`
+016164 zi0lQ
+016194 aCBZW
+01622c A-hfK
+016356 ftwDF
+0163d8 r/&Ug
+01642c .j#nn
+01659e p^5qU_N
+016734 DFHwH[
+01683c o#I;3
+016944 nk]<5
+016a2a 2+MVu
+016b13 +|xPb
+016b26 0Z=C,
+016c79 RcLh>=
+016d6b +n@T/
+016dfe Kad&Q*$[
+016e11 ,5b>udF
+016ef5 4?{dN
+016fea n8_6;K
+017056 B(loi
+01717e K|wwk
+017258 rg'g>
+0173bf  D42(
+0173f5 ):0T"
+017486 ?_Pvb
+0175d9 G|pB5
+01769e 9OpB&&
+017775 &Nv]VT
+0178d7 1,H $
+017927 K%[ob
+01792d j(:GA
+0179be xpV[\t
+017a69 Ji']9
+017b30 6ZyM-
+017b3d {`h8s
+017c4f ff@*g
+017cf4 :|ODO
+018042 +_XO;7
+018096 .1N!1
+018114 s.#3q
+01826a };ke3
+0182ca \^V]P
+018535 H"0to
+018609 @M96&
+018629 wq4VT]=
+018682 2E.Ki@MP
+0186b8 UrSS;F
+0189e3 Z_4I[
+018bcc ?)PBR<{
+018c5a 9DX!G1
+018e44 _uWgXX
+019251 xohQ(
+01927b rqS|.
+0192a4 T512q
+0192af S:"e[
+0192dd #"&~U
+01932c vjKSg
+019394 y!}0u
+01941f r5nZ]wY
+019547 g~_P.
+01978a eEV_h
+01981a t45A`
+019890 bb.Ie(#
+0198c6 *akOX
+0198d1 x.:_ E
+01994f &#'O&
+019adf _WffS
+019b7f RJ;^?K
+019bc3 HTCSy-
+019c37 4!f6M
+019c63 (t]-e[
+019c6d >kg-.
+01a0f0 ObI4n
+01a1bc HRnUM
+01a1f6 uCmx`K
+01a363 2lA8by
+01a392 2$v}z
+01a46d &s~60
+01a4f6 rCbiM
+01a525 52|Ig
+01a6bb YNCP4
+01a6f7 Ka}wx
+01a808 :f[,m
+01a817 }EjD8
+01a95b !O5*7_
+01a9ad "C_So~
+01aabf k 6MI
+01ab72 q<[Jx
+01aba6 D"AP[
+01ac7b WiLa<
+01aca7  ATVa
+01b6e0 IIF1@
+04b2b8 599 595%040&-00(,//*,,,#(-(
+04b33c 555'222'///*+++%((( ###
+04b3bc 222%000(---(+++%(((
+04bab0 8;;%:==1@EB<;A?C8=<E3;7F375@/31:+.+0)))&"("
+04bb30 88;*<<<1???=999A999I666E111A...9(((-((($!!!
+04bbb0 777(<<<2@>>;===C888H666H333B0.09+(+-'''!!!!
+04bc3c 999$;;;.633.63331..-...",''
+04c2a8 111(<<<4@DDAGJHPJNMY
+04c2cc 396V.1.L)+)<$$$.!!! 
+04c328 447-<<<:CCEIIIISIIIX
+04c34c 444Y...L((*;###0%%% &&&
+04c3a8 444*><<8DDDFHFHRKII[
+04c3cc 434X.,.K)))<(%(-"""
+04c430 955 <<<+D??7C@@8@;;;>;;F;::J644>5008/,,2-)))*$$
+04caa0 +++"0000;;;JCCCR
+04cad4 *+*S&((O"""5
+04cb20 +++!113599;HDDEV
+04cb54 ,,,[((*J##&:%%%&&&&
+04cba4 1112;99FEDEW
+04cbd4 .*,Z*((K###8"
+04cc2c 411(A??>JGGLJGGIOLLT
+04cc50 ;55U400I+))6)##)"""#
+04d2a0 0003;;;N
+04d2dc "##P!!!:
+04d320 222188:I
+04d35c ::<^(((A%%%*(((
+04d3a0 1112:::L
+04d3dc '$'R%#%<"""&%%%
+04d424 ///$300.@>>MHEER
+04d458 /**R,((H%##<$  ($
+04da9c 444(:::E
+04dae0 !##N""":###")))
+04db1c 222)<<<G
+04db60 555h''';###%'''
+04db9c 747+;9;F
+04dbe0 '$'S&&&:#
+04dbea #"(((
+04dc20 111 4442:88E
+04dc60 &##J%##;$!!+'!!
+04e298 555 :::7CCCV
+04e2e4 .00M###1###
+04e31c <<<8DDEW
+04e364 //1P&&&1#((
+04e39c ;;;9EDEW
+04e3e4 311P&&&1***
+04e420 444(>==H
+04e464 '##M(&&>!!!
+04ea98 ;;;(BDBH
+04eae4 "$$Z!!!B
+04eb18 888'CCCE
+04eb64 $%%]###?!!!#+++
+04eb98 777(DDDF
+04ebe4 )$&\%#%?"""#)))
+04ec20 ???<FBBS
+04ec68 311Q&$$4$$$
+04f298 >>>2EFEQ
+04f318 <<<2GGGR
+04f398 <<<2HFHR
+04f3e8 %%%M"""-
+04f41c 999'BBBC
+04f468 (%%Y&""A"""'###
+04fa98 <>><GIG\111
+04fb18 ===<III\111
+04fb6e  5"""
