@@ -1,0 +1,18 @@
+# VA       scope  symbol  evidence
+0001015c data kernel_entry_nop_sled 0x5c bytes of MIPS no-op encodings (destination $zero) preceding the entry.
+000101b8 view dms_kernel_boot_hook Patch kernel RAM, receive DMS EELOAD stream, then invoke kernel loader.
+000102b8 view find_kernel_anchor Scan 0xA0000000 for pointer 0x80002F80 and return 7 words before it.
+000102d8 label invoke_kernel_callback_190 Call through anchor + 0x190; called with 0 and 2.
+000102e4 view receive_and_unpack_dms_eeload Write region, read length, copy DMS stream to 0x200000, unpack to 0x82000.
+0001037c label sync_delay_loop Sync plus 0x4000-iteration loop used around region and stream reads.
+000103ac view get_kernel_patch_base Return address of patch entry using bal and return-address helper.
+000103d0 label get_caller_return_address Return ra.
+000103d8 label copy_bytes Forward byte copy, count checked before body.
+000103fc view find_wildcard_pattern Match (value AND mask) DWORD pairs over an address range.
+0001045c view copy_words_helper Copy DWORDs while destination is below source end; copied to 0xA0050000.
+0001047c data patch_pattern_1 Search signature: four value/mask pairs.
+0001049c data patch_pattern_2 Search signature: four value/mask pairs.
+000104bc data patch_pattern_3 Search signature: four value/mask pairs.
+000104dc view unpack_lzo1x Position-independent LZO1X decoder; inline bal helpers copy literals.
+000106b8 label count_zero_run Consume zeros, adding 255 per zero, return next nonzero byte.
+000106d4 label copy_literals Copy t0 bytes and advance t5; returns the next input byte in t0.

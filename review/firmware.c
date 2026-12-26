@@ -1042,3 +1042,2115 @@ bool poll_iop_reboot(void)
   }
   return bVar1;
 }
+
+/* 00082418 | Generic masked DWORD search over range; first match. */
+uint find_masked_words(uint param_1,uint param_2,int param_3,int param_4,int param_5)
+
+{
+  int iVar1;
+  int iVar2;
+
+  do {
+    iVar2 = 0;
+    while( true ) {
+      iVar1 = iVar2 * 4;
+      if (param_2 <= param_1) {
+        return 0;
+      }
+      if ((*(uint *)(iVar1 + param_1) & *(uint *)(iVar1 + param_5)) !=
+          (*(uint *)(iVar1 + param_4) & *(uint *)(iVar1 + param_5))) break;
+      iVar2 = iVar2 + 1;
+      if (param_3 <= iVar2) {
+        return param_1;
+      }
+    }
+    param_1 = param_1 + 4;
+  } while( true );
+}
+
+/* 00083760 | Read leading size words from an RNC header. */
+undefined8 rnc_get_unpacked_size(int param_1)
+
+{
+  long lVar1;
+  undefined8 uVar2;
+
+  lVar1 = read_be32();
+  uVar2 = 0xffffffffffffffff;
+  if (lVar1 == 0) {
+    uVar2 = read_be32(param_1 + 4);
+  }
+  return uVar2;
+}
+
+/* 00083f20 | Select latest transfer buffer after cache maintenance. */
+uint * pad_get_current_buffer(int param_1,int param_2)
+
+{
+  uint *puVar1;
+  uint *puVar2;
+
+  puVar1 = *(uint **)(&DAT_0009675c + param_2 * 0x14 + param_1 * 0x28);
+  flush_cache_range(puVar1,puVar1 + 0x40);
+  puVar2 = puVar1 + 0x10;
+  if (puVar1[0x10] <= *puVar1) {
+    puVar2 = puVar1;
+  }
+  return puVar2;
+}
+
+/* 00084430 | Read mode byte from current pad buffer. */
+undefined pad_get_mode_byte(void)
+
+{
+  int iVar1;
+
+  iVar1 = pad_get_current_buffer();
+  return *(undefined *)(iVar1 + 5);
+}
+
+/* 00084450 | Write mode byte into current pad buffer. */
+undefined4 pad_set_mode_byte(undefined8 param_1,undefined8 param_2,undefined param_3)
+
+{
+  int iVar1;
+
+  iVar1 = pad_get_current_buffer();
+  *(undefined *)(iVar1 + 5) = param_3;
+  return 1;
+}
+
+/* 000844e0 | Send PADMAN command 0x8000010b. */
+undefined4 pad_rpc_command_8000010b(void)
+
+{
+  undefined4 uVar1;
+  long lVar2;
+
+  DAT_000966d0 = 0x8000010b;
+  lVar2 = call_sif_rpc(0x96680,1,0,0x966d0,0x80,0x966d0,0x80,0);
+  uVar1 = DAT_000966dc;
+  if (lVar2 < 0) {
+    uVar1 = 0xffffffff;
+  }
+  return uVar1;
+}
+
+/* 00084548 | Send PADMAN command 0x8000010c. */
+undefined4 pad_rpc_command_8000010c(undefined4 param_1)
+
+{
+  undefined4 uVar1;
+  long lVar2;
+
+  DAT_000966d0 = 0x8000010c;
+  DAT_000966d4 = param_1;
+  lVar2 = call_sif_rpc(0x96680,1,0,0x966d0,0x80,0x966d0,0x80,0);
+  uVar1 = DAT_000966dc;
+  if (lVar2 < 0) {
+    uVar1 = 0xffffffff;
+  }
+  return uVar1;
+}
+
+/* 000845c0 | Send PADMAN command 0x80000104 with four arguments. */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+int pad_rpc_command_80000104
+              (undefined8 param_1,undefined8 param_2,undefined4 param_3,undefined4 param_4)
+
+{
+  int iVar1;
+  long lVar2;
+
+  DAT_000966d0 = 0x80000104;
+  DAT_000966d4 = (undefined4)param_1;
+  DAT_000966d8 = (undefined4)param_2;
+  DAT_000966dc = param_3;
+  DAT_000966e0 = param_4;
+  lVar2 = call_sif_rpc(0x96680,1,0,0x966d0,0x80,0x966d0,0x80,0);
+  if (lVar2 < 0) {
+    iVar1 = 0;
+  }
+  else {
+    iVar1 = _DAT_000966e4;
+    if (_DAT_000966e4 == 1) {
+      pad_set_mode_byte(param_1,param_2,2);
+      iVar1 = _DAT_000966e4;
+    }
+  }
+  return iVar1;
+}
+
+/* 00084678 | Send PADMAN command 0x80000105 with four arguments. */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+int pad_rpc_command_80000105
+              (undefined8 param_1,undefined8 param_2,undefined4 param_3,undefined4 param_4)
+
+{
+  int iVar1;
+  long lVar2;
+
+  DAT_000966d0 = 0x80000105;
+  DAT_000966d4 = (undefined4)param_1;
+  DAT_000966d8 = (undefined4)param_2;
+  DAT_000966dc = param_3;
+  DAT_000966e0 = param_4;
+  lVar2 = call_sif_rpc(0x96680,1,0,0x966d0,0x80,0x966d0,0x80,0);
+  if (lVar2 < 0) {
+    iVar1 = 0;
+  }
+  else {
+    iVar1 = _DAT_000966e4;
+    if (_DAT_000966e4 == 1) {
+      pad_set_mode_byte(param_1,param_2,2);
+      iVar1 = _DAT_000966e4;
+    }
+  }
+  return iVar1;
+}
+
+/* 00084730 | Check PADMAN query result equals 0x3ffff. */
+bool pad_rpc_is_ready(void)
+
+{
+  long lVar1;
+
+  lVar1 = pad_rpc_command_80000108();
+  return lVar1 == 0x3ffff;
+}
+
+/* 00084760 | Send command 0x80000109 with mode 0xfff. */
+void pad_rpc_set_actuator_fff(undefined8 param_1,undefined8 param_2)
+
+{
+  pad_rpc_command_80000109(param_1,param_2,0xfff);
+  return;
+}
+
+/* 00084780 | Send command 0x80000109 with mode 0. */
+void pad_rpc_set_actuator_zero(undefined8 param_1,undefined8 param_2)
+
+{
+  pad_rpc_command_80000109(param_1,param_2,0);
+  return;
+}
+
+/* 000847a0 | Send PADMAN command 0x80000108. */
+undefined4 pad_rpc_command_80000108(undefined4 param_1,undefined4 param_2)
+
+{
+  undefined4 uVar1;
+  long lVar2;
+
+  DAT_000966d0 = 0x80000108;
+  DAT_000966d4 = param_1;
+  DAT_000966d8 = param_2;
+  lVar2 = call_sif_rpc(0x96680,1,0,0x966d0,0x80,0x966d0,0x80,0);
+  uVar1 = DAT_000966dc;
+  if (lVar2 < 0) {
+    uVar1 = 0;
+  }
+  return uVar1;
+}
+
+/* 00084810 | Send PADMAN command 0x80000109 with three arguments. */
+int pad_rpc_command_80000109(undefined8 param_1,undefined8 param_2,undefined4 param_3)
+
+{
+  int iVar1;
+  long lVar2;
+
+  DAT_000966d0 = 0x80000109;
+  DAT_000966d4 = (undefined4)param_1;
+  DAT_000966d8 = (undefined4)param_2;
+  DAT_000966dc = param_3;
+  lVar2 = call_sif_rpc(0x96680,1,0,0x966d0,0x80,0x966d0,0x80,0);
+  if (lVar2 < 0) {
+    iVar1 = 0;
+  }
+  else {
+    iVar1 = DAT_000966e0;
+    if (DAT_000966e0 == 1) {
+      pad_set_mode_byte(param_1,param_2,2);
+      iVar1 = DAT_000966e0;
+    }
+  }
+  return iVar1;
+}
+
+/* 000848c8 | Send PADMAN command 0x80000102 with four arguments. */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+undefined pad_rpc_command_80000102
+                    (undefined8 param_1,undefined8 param_2,undefined4 param_3,undefined4 param_4)
+
+{
+  undefined uVar1;
+  long lVar2;
+
+  DAT_000966d0 = 0x80000102;
+  DAT_000966d4 = (undefined4)param_1;
+  DAT_000966d8 = (undefined4)param_2;
+  DAT_000966dc = param_3;
+  DAT_000966e0 = param_4;
+  lVar2 = call_sif_rpc(0x96680,1,0,0x966d0,0x80,0x966d0,0x80,0);
+  if (lVar2 < 0) {
+    uVar1 = 0;
+  }
+  else if (_DAT_000966e4 == 1) {
+    pad_set_mode_byte(param_1,param_2,2);
+    uVar1 = DAT_000966e4;
+  }
+  else {
+    uVar1 = DAT_000966e4;
+  }
+  return uVar1;
+}
+
+/* 00084980 | Send PADMAN command 0x80000107 plus six-byte payload. */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+int pad_rpc_command_80000107(undefined8 param_1,undefined8 param_2,int param_3)
+
+{
+  undefined *puVar1;
+  long lVar2;
+  undefined *puVar3;
+  int iVar4;
+
+  DAT_000966d0 = 0x80000107;
+  DAT_000966d4 = (undefined4)param_1;
+  DAT_000966d8 = (undefined4)param_2;
+  iVar4 = 0;
+  do {
+    puVar1 = (undefined *)(param_3 + iVar4);
+    puVar3 = (undefined *)((int)&DAT_000966dc + iVar4);
+    iVar4 = iVar4 + 1;
+    *puVar3 = *puVar1;
+  } while (iVar4 < 6);
+  lVar2 = call_sif_rpc(0x96680,1,0,0x966d0,0x80,0x966d0,0x80,0);
+  if (lVar2 < 0) {
+    iVar4 = 0;
+  }
+  else {
+    iVar4 = _DAT_000966e4;
+    if (_DAT_000966e4 == 1) {
+      pad_set_mode_byte(param_1,param_2,2);
+      iVar4 = _DAT_000966e4;
+    }
+  }
+  return iVar4;
+}
+
+/* 00084a60 | Send PADMAN command 0x80000106 plus six-byte payload. */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+undefined4 pad_rpc_command_80000106(undefined4 param_1,undefined4 param_2,int param_3)
+
+{
+  undefined *puVar1;
+  undefined4 uVar2;
+  long lVar3;
+  undefined *puVar4;
+  int iVar5;
+
+  DAT_000966d0 = 0x80000106;
+  iVar5 = 0;
+  DAT_000966d4 = param_1;
+  DAT_000966d8 = param_2;
+  do {
+    puVar1 = (undefined *)(param_3 + iVar5);
+    puVar4 = (undefined *)((int)&DAT_000966dc + iVar5);
+    iVar5 = iVar5 + 1;
+    *puVar4 = *puVar1;
+  } while (iVar5 < 6);
+  lVar3 = call_sif_rpc(0x96680,1,0,0x966d0,0x80,0x966d0,0x80,0);
+  uVar2 = _DAT_000966e4;
+  if (lVar3 < 0) {
+    uVar2 = 0;
+  }
+  return uVar2;
+}
+
+/* 00085220 | Clear busy flag in a SIF DMA descriptor. */
+void sif_dma_clear_busy(int param_1)
+
+{
+  *(undefined4 *)(param_1 + 0x18) = 0;
+  *(uint *)(param_1 + 0x10) = *(uint *)(param_1 + 0x10) & 0xfffffffe;
+  return;
+}
+
+/* 00085238 | Complete a SIF DMA request and signal its semaphore. */
+void sif_dma_complete(int param_1)
+
+{
+  undefined4 *puVar1;
+  undefined4 uVar2;
+  int iVar3;
+
+  puVar1 = *(undefined4 **)(param_1 + 0x1c);
+  if (*(int *)(param_1 + 0x20) == -0x7ffffff6) {
+    if ((code *)puVar1[7] == (code *)0x0) {
+      iVar3 = puVar1[2];
+    }
+    else {
+      (*(code *)puVar1[7])(puVar1[8]);
+      iVar3 = puVar1[2];
+    }
+  }
+  else if (*(int *)(param_1 + 0x20) == -0x7ffffff7) {
+    uVar2 = *(undefined4 *)(param_1 + 0x24);
+    puVar1[5] = *(undefined4 *)(param_1 + 0x28);
+    puVar1[9] = uVar2;
+    puVar1[6] = *(undefined4 *)(param_1 + 0x2c);
+    iVar3 = puVar1[2];
+  }
+  else {
+    iVar3 = puVar1[2];
+  }
+  if (-1 < iVar3) {
+    iSignalSema();
+  }
+  sif_dma_clear_busy(*puVar1);
+  *puVar1 = 0;
+  return;
+}
+
+/* 000852d0 | Search the SIF client list by server id. */
+int * sif_find_rpc_client(int param_1,int param_2)
+
+{
+  int iVar1;
+  int *piVar2;
+  int iVar3;
+
+  iVar3 = *(int *)(param_2 + 0x28);
+  if (iVar3 == 0) {
+    return (int *)0x0;
+  }
+  piVar2 = *(int **)(iVar3 + 8);
+  while( true ) {
+    if (piVar2 == (int *)0x0) {
+      iVar3 = *(int *)(iVar3 + 0x14);
+    }
+    else {
+      iVar1 = *piVar2;
+      while( true ) {
+        if (iVar1 == param_1) {
+          return piVar2;
+        }
+        piVar2 = (int *)piVar2[0xe];
+        if (piVar2 == (int *)0x0) break;
+        iVar1 = *piVar2;
+      }
+      iVar3 = *(int *)(iVar3 + 0x14);
+    }
+    if (iVar3 == 0) break;
+    piVar2 = *(int **)(iVar3 + 8);
+  }
+  return (int *)0x0;
+}
+
+/* 00085328 | Send one SIF RPC request variant; flags 0x80000009. */
+void sif_rpc_send_request_a(int param_1,undefined8 param_2)
+
+{
+  undefined4 uVar1;
+  int iVar2;
+  undefined8 uVar3;
+  long lVar4;
+  int iVar5;
+
+  uVar3 = sif_dma_next_descriptor(param_2);
+  iVar5 = (int)uVar3;
+  *(undefined4 *)(iVar5 + 0x14) = *(undefined4 *)(param_1 + 0x14);
+  *(undefined4 *)(iVar5 + 0x20) = 0x80000009;
+  uVar1 = *(undefined4 *)(param_1 + 0x20);
+  *(undefined4 *)(iVar5 + 0x1c) = *(undefined4 *)(param_1 + 0x1c);
+  lVar4 = sif_find_rpc_client(uVar1,param_2);
+  if (lVar4 == 0) {
+    *(undefined4 *)(iVar5 + 0x24) = 0;
+    *(undefined4 *)(iVar5 + 0x28) = 0;
+    *(undefined4 *)(iVar5 + 0x2c) = 0;
+  }
+  else {
+    iVar2 = (int)lVar4;
+    uVar1 = *(undefined4 *)(iVar2 + 8);
+    *(int *)(iVar5 + 0x24) = iVar2;
+    *(undefined4 *)(iVar5 + 0x28) = uVar1;
+    *(undefined4 *)(iVar5 + 0x2c) = *(undefined4 *)(iVar2 + 0x14);
+  }
+  sif_rpc_call_async(0xffffffff80000008,uVar3,0x40,0,0,0);
+  return;
+}
+
+/* 00085468 | Send another SIF RPC request variant; flags 0x8000000c. */
+void sif_rpc_send_request_b(int param_1,undefined8 param_2)
+
+{
+  undefined4 uVar1;
+  undefined4 uVar2;
+  undefined4 uVar3;
+  int iVar4;
+  undefined8 uVar5;
+
+  uVar5 = sif_dma_next_descriptor(param_2);
+  iVar4 = (int)uVar5;
+  *(undefined4 *)(iVar4 + 0x14) = *(undefined4 *)(param_1 + 0x14);
+  *(undefined4 *)(iVar4 + 0x20) = 0x8000000c;
+  uVar1 = *(undefined4 *)(param_1 + 0x28);
+  uVar2 = *(undefined4 *)(param_1 + 0x20);
+  uVar3 = *(undefined4 *)(param_1 + 0x24);
+  *(undefined4 *)(iVar4 + 0x1c) = *(undefined4 *)(param_1 + 0x1c);
+  sif_rpc_call_async(0xffffffff80000008,uVar5,0x40,uVar2,uVar3,uVar1);
+  return;
+}
+
+/* 00085630 | Stop SIF DMA handlers and clear active flag. */
+void sif_dma_stop_all(void)
+
+{
+  sif_dma_reset_flag();
+  DAT_00095acc = 0;
+  return;
+}
+
+/* 00085658 | Allocate the next free descriptor under interrupt mask. */
+int sif_dma_alloc_descriptor(int *param_1)
+
+{
+  int iVar1;
+  int iVar2;
+  int iVar3;
+
+  iVar3 = 0;
+  cpu_disable_interrupts();
+  iVar1 = param_1[2];
+  if (0 < iVar1) {
+    iVar2 = param_1[1];
+    do {
+      if ((*(uint *)(iVar2 + 0x10) & 1) == 0) break;
+      iVar3 = iVar3 + 1;
+      iVar2 = iVar2 + 0x40;
+    } while (iVar3 < iVar1);
+    if (iVar3 != iVar1) {
+      iVar1 = *param_1 + 1;
+      if (*param_1 == 0) {
+        iVar1 = 1;
+        *param_1 = 2;
+      }
+      else {
+        *param_1 = iVar1;
+      }
+      *(int *)(iVar2 + 0x14) = iVar2;
+      *(int *)(iVar2 + 0x18) = iVar1;
+      *(uint *)(iVar2 + 0x10) = iVar3 << 0x10 | 5;
+      cpu_enable_interrupts();
+      return iVar2;
+    }
+  }
+  cpu_enable_interrupts();
+  return 0;
+}
+
+/* 00085718 | Rotate descriptor ring and return next slot. */
+int sif_dma_next_descriptor(int param_1)
+
+{
+  int iVar1;
+
+  iVar1 = *(int *)(param_1 + 0x24) % *(int *)(param_1 + 0x18);
+  if (*(int *)(param_1 + 0x18) == 0) {
+    trap(7);
+  }
+  *(int *)(param_1 + 0x24) = iVar1 + 1;
+  return *(int *)(param_1 + 0x14) + iVar1 * 0x40;
+}
+
+/* 00085b60 | Read a file in chunks no larger than 0x4000 bytes. */
+int file_read_chunks(undefined8 param_1,int param_2,int param_3)
+
+{
+  int iVar1;
+  int iVar2;
+  int iVar3;
+
+  iVar3 = 0;
+  if (param_3 != 0) {
+    do {
+      iVar2 = 0x4000;
+      if (param_3 < 0x4001) {
+        iVar2 = param_3;
+      }
+      iVar1 = file_read(param_1,param_2,iVar2);
+      if (iVar1 < 0) {
+        return iVar1;
+      }
+      if (iVar1 != iVar2) {
+        return iVar3 + iVar1;
+      }
+      iVar3 = iVar3 + iVar2;
+      param_3 = param_3 - iVar2;
+      param_2 = param_2 + iVar2;
+    } while (param_3 != 0);
+  }
+  return iVar3;
+}
+
+/* 00085ca8 | Release SIF RPC transfer buffers and signal the RPC semaphore. */
+void sif_rpc_release_transfer(uint param_1)
+
+{
+  int iVar1;
+  int *piVar2;
+
+  piVar2 = (int *)(param_1 | 0x20000000);
+  if (*piVar2 == 0) {
+    iVar1 = piVar2[1];
+  }
+  else if (piVar2[2] == 0) {
+    iVar1 = piVar2[1];
+  }
+  else {
+    copy_bytes(piVar2[2],piVar2 + 4);
+    iVar1 = piVar2[1];
+  }
+  if ((iVar1 != 0) && (piVar2[3] != 0)) {
+    copy_bytes(piVar2[3],piVar2 + 8);
+  }
+  iSignalSema(firmware_bss_start);
+  return;
+}
+
+/* 00085d40 | Enter the SIF RPC service loop. */
+void sif_rpc_server_entry(void)
+
+{
+  sif_rpc_send_request();
+  return;
+}
+
+/* 00086028 | Disable EE interrupts and wait for the status bit to clear. */
+bool cpu_disable_interrupts(void)
+
+{
+  if ((Status & 0x10000) != 0) {
+    do {
+      DI();
+      SYNC(0x10);
+    } while ((Status & 0x10000) != 0);
+    return (Status & 0x10000) != 0;
+  }
+  return false;
+}
+
+/* 00086078 | Enable EE interrupts. */
+bool cpu_enable_interrupts(void)
+
+{
+  EI();
+  return (Status & 0x10000) != 0;
+}
+
+/* 00086090 | Flush cache lines over an address range with interrupts masked. */
+void flush_cache_range(ulong param_1,ulong param_2)
+
+{
+  uint uVar1;
+
+  uVar1 = Status & 0x10000;
+  if (uVar1 != 0) {
+    cpu_disable_interrupts();
+  }
+  cache_flush_address_range(param_1 & 0xffffffffffffffc0,param_2 & 0xffffffffffffffc0);
+  if (uVar1 != 0) {
+    cpu_enable_interrupts();
+    return;
+  }
+  return;
+}
+
+/* 00086400 | Generic SIF RPC call helper with mode selector. */
+undefined8
+sif_rpc_call(uint param_1,ulong param_2,undefined8 param_3,uint param_4,undefined8 param_5,
+            uint param_6,long param_7)
+
+{
+  undefined8 uVar1;
+  uint *puVar2;
+  int iVar3;
+  uint *local_a0;
+  uint local_9c [7];
+
+  param_4 = param_4 & 0xff;
+  iVar3 = 0;
+  if (param_4 < 0x71) {
+    puVar2 = (uint *)param_3;
+    puVar2[2] = param_1;
+    *puVar2 = param_4;
+    puVar2[1] = 0;
+    if (0 < param_7) {
+      puVar2[1] = param_6;
+      *puVar2 = param_4 | (int)param_7 << 8;
+      if ((param_2 & 4) != 0) {
+        sync_dma_buffer(param_5,param_7);
+      }
+      local_a0 = (uint *)param_5;
+      iVar3 = 1;
+      local_9c[2] = 0;
+      local_9c[0] = param_6;
+      local_9c[1] = (int)param_7;
+    }
+    local_9c[iVar3 * 4 + 1] = param_4;
+    (&local_a0)[iVar3 * 4] = puVar2;
+    local_9c[iVar3 * 4 + 2] = 0x44;
+    local_9c[iVar3 * 4] = DAT_00095ad8;
+    sync_dma_buffer(param_3,param_4);
+    if ((param_2 & 1) == 0) {
+      uVar1 = sceSifSetDma(&local_a0,iVar3 + 1);
+    }
+    else {
+      uVar1 = isceSifSetDma(&local_a0);
+    }
+  }
+  else {
+    uVar1 = 0;
+  }
+  return uVar1;
+}
+
+/* 00086530 | Synchronous SIF RPC wrapper (mode 0). */
+void sif_rpc_call_sync(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+                      undefined8 param_5,undefined8 param_6)
+
+{
+  sif_rpc_call(param_1,0,param_2,param_3,param_4,param_5,param_6);
+  return;
+}
+
+/* 00086570 | Asynchronous SIF RPC wrapper (mode 1). */
+void sif_rpc_call_async(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+                       undefined8 param_5,undefined8 param_6)
+
+{
+  sif_rpc_call(param_1,1,param_2,param_3,param_4,param_5,param_6);
+  return;
+}
+
+/* 000865e0 | Initialize SIF DMA descriptors and interrupt handler. */
+void sif_dma_init(void)
+
+{
+  uint uVar1;
+  undefined *puVar2;
+  undefined4 *puVar3;
+  long lVar4;
+  ulong uVar5;
+  undefined8 uVar6;
+  int iVar7;
+  undefined auStack_80 [12];
+  undefined4 local_74;
+  undefined *local_70;
+
+  if (DAT_00095af0 == 0) {
+    cpu_disable_interrupts();
+    PTR_DAT_00095ad0 = (undefined *)((uint)PTR_DAT_00095ad0 | 0x20000000);
+    PTR_DAT_00095ad4 = (undefined *)((uint)PTR_DAT_00095ad4 | 0x20000000);
+    iVar7 = 0x1f;
+    puVar3 = (undefined4 *)PTR_DAT_00095adc;
+    do {
+      *puVar3 = 0;
+      iVar7 = iVar7 + -1;
+      puVar3[1] = 0;
+      puVar3 = puVar3 + 2;
+    } while (-1 < iVar7);
+    iVar7 = 0x1f;
+    puVar3 = (undefined4 *)(PTR_DAT_00095aec + 0x7c);
+    do {
+      *puVar3 = 0;
+      puVar2 = PTR_DAT_00095adc;
+      iVar7 = iVar7 + -1;
+      puVar3 = puVar3 + -1;
+    } while (-1 < iVar7);
+    *(undefined **)PTR_DAT_00095adc = &LAB_000865b0;
+    *(undefined **)(puVar2 + 8) = &LAB_000865c0;
+    *(undefined ***)(puVar2 + 0xc) = &PTR_DAT_00095ad0;
+    *(undefined ***)(puVar2 + 4) = &PTR_DAT_00095ad0;
+    cpu_enable_interrupts();
+    FlushCache(0);
+    uVar1 = REG_DMAC_STAT;
+    if ((uVar1 & 0x20) != 0) {
+      REG_DMAC_STAT = 0x20;
+    }
+    uVar1 = REG_DMAC_5_SIF0_CHCR;
+    if ((uVar1 & 0x100) == 0) {
+      sceSifSetDChain();
+    }
+    DAT_00095af4 = AddDmacHandler(5,0x86f48,0);
+    enable_dmac(5);
+    DAT_00095af0 = 1;
+    lVar4 = sceSifGetReg(0xffffffff80000000);
+    DAT_00095ad8 = (undefined4)lVar4;
+    if (lVar4 == 0) {
+      do {
+        uVar5 = sceSifGetReg(4);
+      } while ((uVar5 & 0x20000) == 0);
+      uVar6 = sceSifGetReg(2);
+      DAT_00095ad8 = (undefined4)uVar6;
+      sceSifSetReg(0xffffffff80000000,uVar6);
+      sceSifSetReg(0xffffffff80000001,0x95ad0);
+      local_74 = 0;
+      local_70 = PTR_DAT_00095ad0;
+      sif_rpc_call_sync(0xffffffff80000002,auStack_80,0x14,0,0,0);
+    }
+    else {
+      local_70 = PTR_DAT_00095ad0;
+      sif_rpc_call_sync(0xffffffff80000000,auStack_80,0x14,0,0,0);
+    }
+  }
+  return;
+}
+
+/* 000867f8 | Tear down SIF DMA handler and clear active flag. */
+void sif_dma_shutdown(void)
+
+{
+  disable_dmac(5);
+  RemoveDmacHandler(5,DAT_00095af4);
+  DAT_00095af0 = 0;
+  return;
+}
+
+/* 00086830 | Clear the SIF DMA active flag. */
+void sif_dma_reset_flag(void)
+
+{
+  DAT_00095af0 = 0;
+  return;
+}
+
+/* 00086840 | Store SIF DMA handler function/data. */
+void sif_dma_set_handler(int param_1,undefined4 param_2,undefined4 param_3)
+
+{
+  undefined *puVar1;
+
+  puVar1 = PTR_DAT_00095ae4;
+  if (param_1 < 0) {
+    puVar1 = PTR_DAT_00095adc;
+  }
+  *(undefined4 *)((int)(puVar1 + param_1 * 8) + 4) = param_3;
+  *(undefined4 *)(puVar1 + param_1 * 8) = param_2;
+  return;
+}
+
+/* 00086878 | Read a SIF status word by index. */
+undefined4 sif_dma_get_status(int param_1)
+
+{
+  return *(undefined4 *)(PTR_DAT_00095aec + param_1 * 4);
+}
+
+/* 000868e0 | Flush/invalidate cache lines matching an address range. */
+void cache_flush_address_range(uint param_1,uint param_2)
+
+{
+  uint uVar1;
+  int iVar2;
+
+  iVar2 = 0;
+  do {
+    SYNC(0);
+    cacheOp(0x10,iVar2);
+    SYNC(0);
+    uVar1 = (TagLo & 0xfffff000) + iVar2;
+    if ((param_1 <= uVar1) && (uVar1 <= param_2)) {
+      SYNC(0);
+      cacheOp(0x14,iVar2);
+      SYNC(0);
+    }
+    SYNC(0);
+    cacheOp(0x10,iVar2 + 1);
+    SYNC(0);
+    uVar1 = (TagLo & 0xfffff000) + iVar2;
+    if ((param_1 <= uVar1) && (uVar1 <= param_2)) {
+      SYNC(0);
+      cacheOp(0x14,iVar2 + 1);
+      SYNC(0);
+    }
+    SYNC(0);
+    iVar2 = iVar2 + 0x40;
+  } while (iVar2 < 0x1000);
+  return;
+}
+
+/* 00086988 | Bind a SIF RPC client at 0x98e00. */
+long sif_init_rpc_bind_98e00(void)
+
+{
+  int iVar1;
+  long lVar2;
+  undefined auStack_60 [4];
+  undefined4 local_5c;
+  undefined4 local_58;
+  undefined4 local_4c;
+
+  if (DAT_00095af8 == 0) {
+    init_sif_rpc(0);
+    while (lVar2 = bind_sif_rpc(0x98e00,0xffffffff80000001,0), -1 < lVar2) {
+      if (DAT_00098e24 != 0) {
+        if (lVar2 < 0) {
+          return lVar2;
+        }
+        local_4c = 0;
+        local_58 = 1;
+        local_5c = 1;
+        lVar2 = CreateSema(auStack_60);
+        firmware_bss_start = (undefined4)lVar2;
+        if (lVar2 < 0) {
+          return -0xd602;
+        }
+        DAT_00095af8 = 1;
+        DAT_00096204 = 0;
+        goto LAB_00086a64;
+      }
+      iVar1 = 0xfffff;
+      do {
+        iVar1 = iVar1 + -1;
+      } while (iVar1 != -2);
+    }
+  }
+  else {
+LAB_00086a64:
+    lVar2 = 0;
+  }
+  return lVar2;
+}
+
+/* 00086b60 | Send a SIF RPC request with message formatting. */
+undefined4
+sif_rpc_send_request
+          (undefined8 param_1,long param_2,long param_3,long param_4,undefined8 param_5,
+          undefined8 param_6)
+
+{
+  long lVar1;
+  undefined4 local_270;
+  undefined4 local_26c;
+  undefined auStack_268 [252];
+  undefined auStack_16c [252];
+
+  if ((DAT_00095b00 == 0) && (lVar1 = sif_init_hdd_bind_996e8(), lVar1 < 0)) {
+    local_270 = 0xffff29ff;
+  }
+  else {
+    fill_bytes(&local_270,0,0x200);
+    copy_bounded_string(auStack_268,param_1,0xfc);
+    if ((param_3 != 0) && (param_2 != 0)) {
+      lVar1 = 0xfc;
+      if (param_2 < 0xfd) {
+        lVar1 = param_2;
+      }
+      local_270 = (undefined4)lVar1;
+      copy_bytes(auStack_16c,param_3,lVar1);
+    }
+    lVar1 = call_sif_rpc(0x996e8,param_5,param_6,&local_270,0x200,&local_270,8,0);
+    if (lVar1 < 0) {
+      local_270 = 0xffff29ed;
+    }
+    else if (param_4 != 0) {
+      *(undefined4 *)param_4 = local_26c;
+    }
+  }
+  return local_270;
+}
+
+/* 00086c80 | Send a SIF RPC request with an immediate argument. */
+undefined4 sif_rpc_send_async_request(undefined4 param_1,long param_2,long param_3,long param_4)
+
+{
+  long lVar1;
+  undefined4 local_250;
+  undefined4 local_24c;
+  undefined auStack_14c [252];
+
+  if ((DAT_00095b00 == 0) && (lVar1 = sif_init_hdd_bind_996e8(), lVar1 < 0)) {
+    local_250 = 0xffff29ff;
+  }
+  else {
+    fill_bytes(&local_250,0,0x200);
+    local_250 = param_1;
+    if ((param_3 != 0) && (param_2 != 0)) {
+      lVar1 = 0xfc;
+      if (param_2 < 0xfd) {
+        lVar1 = param_2;
+      }
+      local_24c = (undefined4)lVar1;
+      copy_bytes(auStack_14c,param_3,lVar1);
+    }
+    lVar1 = call_sif_rpc(0x996e8,6,0,&local_250,0x200,&local_250,8,0);
+    if (lVar1 < 0) {
+      local_250 = 0xffff29ed;
+    }
+    else if (param_4 != 0) {
+      *(undefined4 *)param_4 = local_24c;
+    }
+  }
+  return local_250;
+}
+
+/* 00086d78 | Bind a SIF RPC client at 0x996c0. */
+undefined4 sif_init_cdvd_bind_996c0(void)
+
+{
+  int iVar1;
+  undefined4 uVar2;
+  long lVar3;
+
+  if (DAT_00095afc == 0) {
+    init_sif_rpc(0);
+    while (lVar3 = bind_sif_rpc(0x996c0,0xffffffff80000003,0), -1 < lVar3) {
+      if (DAT_000996e4 != 0) {
+        if (-1 < lVar3) {
+          DAT_00095afc = DAT_00095afc | 1;
+          return 0;
+        }
+        break;
+      }
+      iVar1 = 0xfffff;
+      do {
+        iVar1 = iVar1 + -1;
+      } while (iVar1 != -2);
+    }
+    uVar2 = 0xffff29ee;
+  }
+  else {
+    uVar2 = 0;
+  }
+  return uVar2;
+}
+
+/* 00086e50 | Format a bounded string into a buffer. */
+void format_string_bounded(undefined8 param_1,undefined8 param_2,undefined8 param_3)
+
+{
+  vsnprintf_bounded(param_1,0x1000,param_2,param_3);
+  return;
+}
+
+/* 00086e78 | Enable an EE DMA channel under interrupt mask. */
+undefined8 enable_dmac(undefined8 param_1)
+
+{
+  undefined8 uVar1;
+  uint uVar2;
+
+  uVar2 = Status & 0x10000;
+  if (uVar2 != 0) {
+    cpu_disable_interrupts();
+  }
+  uVar1 = _EnableDmac(param_1);
+  SYNC(0);
+  if (uVar2 != 0) {
+    cpu_enable_interrupts();
+  }
+  return uVar1;
+}
+
+/* 00086ee0 | Disable an EE DMA channel under interrupt mask. */
+undefined8 disable_dmac(undefined8 param_1)
+
+{
+  undefined8 uVar1;
+  uint uVar2;
+
+  uVar2 = Status & 0x10000;
+  if (uVar2 != 0) {
+    cpu_disable_interrupts();
+  }
+  uVar1 = _DisableDmac(param_1);
+  SYNC(0);
+  if (uVar2 != 0) {
+    cpu_enable_interrupts();
+  }
+  return uVar1;
+}
+
+/* 00086f48 | Drain pending SIF DMA descriptors. */
+undefined8 sif_dma_process_pending(void)
+
+{
+  code *pcVar1;
+  undefined8 uVar2;
+  undefined4 uVar3;
+  undefined4 uVar4;
+  int iVar5;
+  undefined *puVar6;
+  undefined8 *puVar7;
+  undefined4 *puVar8;
+  undefined4 local_a0 [2];
+  uint local_98;
+
+  puVar8 = local_a0;
+  cpu_enable_interrupts();
+  puVar7 = (undefined8 *)PTR_DAT_00095ad0;
+  if (*PTR_DAT_00095ad0 != 0) {
+    iVar5 = (int)((byte)*PTR_DAT_00095ad0 + 0x1e) >> 4;
+    *(undefined4 *)PTR_DAT_00095ad0 = 0;
+    if (iVar5 != 0) {
+      while (iVar5 = iVar5 + -1, iVar5 != -1) {
+        uVar2 = *puVar7;
+        uVar3 = *(undefined4 *)(puVar7 + 1);
+        uVar4 = *(undefined4 *)((int)puVar7 + 0xc);
+        puVar7 = puVar7 + 2;
+        *puVar8 = (int)uVar2;
+        puVar8[1] = (int)((ulong)uVar2 >> 0x20);
+        puVar8[2] = uVar3;
+        puVar8[3] = uVar4;
+        puVar8 = puVar8 + 4;
+      }
+    }
+    isceSifSetDChain();
+    if ((local_98 & 0x7fffffff) < 0x20) {
+      puVar6 = PTR_DAT_00095adc;
+      if (-1 < (int)local_98) {
+        puVar6 = PTR_DAT_00095ae4;
+      }
+      pcVar1 = *(code **)(puVar6 + (local_98 & 0x7fffffff) * 8);
+      if (pcVar1 != (code *)0x0) {
+        (*pcVar1)(local_a0,*(code **)((int)(puVar6 + (local_98 & 0x7fffffff) * 8) + 4));
+      }
+    }
+  }
+  SYNC(0);
+  cpu_enable_interrupts();
+  return 0;
+}
+
+/* 00087080 | Bind a SIF RPC client at 0x996e8. */
+undefined4 sif_init_hdd_bind_996e8(void)
+
+{
+  int iVar1;
+  undefined4 uVar2;
+  long lVar3;
+
+  if (DAT_00095b00 == 0) {
+    init_sif_rpc(0);
+    while (lVar3 = bind_sif_rpc(0x996e8,0xffffffff80000006,0), -1 < lVar3) {
+      if (DAT_0009970c != 0) {
+        if (-1 < lVar3) {
+          DAT_00095b00 = 1;
+          return 0;
+        }
+        break;
+      }
+      iVar1 = 0xfffff;
+      do {
+        iVar1 = iVar1 + -1;
+      } while (iVar1 != -2);
+    }
+    uVar2 = 0xffff29ee;
+  }
+  else {
+    uVar2 = 0;
+  }
+  return uVar2;
+}
+
+/* 00087150 | Send/receive a SIF RPC file transaction. */
+undefined4
+sif_rpc_file_transaction
+          (undefined8 param_1,long param_2,ulong param_3,int param_4,int param_5,int param_6,
+          uint param_7,int param_8)
+
+{
+  undefined uVar1;
+  int iVar2;
+  code *pcVar3;
+  long lVar4;
+  undefined *puVar5;
+  undefined8 uVar6;
+  int iVar7;
+  int iVar8;
+  int iVar9;
+
+  iVar9 = 0;
+  if (param_6 == -1) {
+    param_6 = 1;
+  }
+  else {
+    param_7 = param_7 & 0xffffffef;
+  }
+  if ((param_6 == 0) && (param_2 == 0)) {
+    return 0;
+  }
+  do {
+    iVar2 = format_floating_point_alt(param_2,param_3 & 0xffffffff);
+    iVar8 = (int)param_1;
+    lVar4 = (**(code **)(iVar8 + 0x14))(param_1,*(undefined *)(param_4 + iVar2));
+    if (lVar4 != 0) {
+      return 1;
+    }
+    param_2 = format_floating_point(param_2,param_3 & 0xffffffff);
+    iVar9 = iVar9 + 1;
+  } while (param_2 != 0);
+  param_6 = param_6 - iVar9;
+  while (0 < param_6) {
+    param_6 = param_6 + -1;
+    lVar4 = (**(code **)(iVar8 + 0x14))(param_1,0x30);
+    if (lVar4 != 0) {
+      return 1;
+    }
+    iVar9 = iVar9 + 1;
+  }
+  if (((param_7 & 8) != 0) && ((param_3 == 0x10 || (param_3 == 8)))) {
+    iVar9 = iVar9 + ((uint)param_3 >> 3);
+  }
+  if ((param_7 & 0x10) != 0) {
+    iVar2 = param_5 - iVar9;
+    if ((param_8 != 0) || ((param_7 & 6) != 0)) {
+      iVar2 = iVar2 + -1;
+    }
+    while (param_5 = iVar2 + -1, 0 < iVar2) {
+      lVar4 = (**(code **)(iVar8 + 0x14))(param_1,0x30);
+      if (lVar4 != 0) {
+        return 1;
+      }
+      iVar9 = iVar9 + 1;
+      iVar2 = param_5;
+    }
+  }
+  if ((param_7 & 8) != 0) {
+    if (param_3 == 0x10) {
+      lVar4 = (**(code **)(iVar8 + 0x14))(param_1,*(char *)(param_4 + 10) + '\x17');
+      if (lVar4 != 0) {
+        return 1;
+      }
+      pcVar3 = *(code **)(iVar8 + 0x14);
+    }
+    else {
+      if (param_3 != 8) goto LAB_00087324;
+      pcVar3 = *(code **)(iVar8 + 0x14);
+    }
+    lVar4 = (*pcVar3)(param_1,0x30);
+    if (lVar4 != 0) {
+      return 1;
+    }
+  }
+LAB_00087324:
+  if (param_8 == 0) {
+    uVar6 = 0x2b;
+    if ((param_7 & 2) == 0) {
+      if ((param_7 & 4) == 0) goto LAB_00087378;
+      pcVar3 = *(code **)(iVar8 + 0x14);
+      uVar6 = 0x20;
+    }
+    else {
+      pcVar3 = *(code **)(iVar8 + 0x14);
+    }
+  }
+  else {
+    pcVar3 = *(code **)(iVar8 + 0x14);
+    uVar6 = 0x2d;
+  }
+  lVar4 = (*pcVar3)(param_1,uVar6);
+  if (lVar4 != 0) {
+    return 1;
+  }
+  iVar9 = iVar9 + 1;
+LAB_00087378:
+  if (((param_7 & 1) != 0) && (iVar2 = 0, 0 < iVar9 / 2)) {
+    do {
+      iVar7 = iVar2 - iVar9;
+      iVar2 = iVar2 + 1;
+      puVar5 = (undefined *)(*(int *)(iVar8 + 4) - iVar2);
+      uVar1 = *puVar5;
+      *puVar5 = *(undefined *)(*(int *)(iVar8 + 4) + iVar7);
+      *(undefined *)(*(int *)(iVar8 + 4) + iVar7) = uVar1;
+    } while (iVar2 < iVar9 / 2);
+  }
+  param_5 = param_5 - iVar9;
+  while( true ) {
+    if (param_5 < 1) {
+      if (((param_7 & 1) == 0) && (iVar2 = 0, 0 < iVar9 / 2)) {
+        do {
+          iVar7 = iVar2 - iVar9;
+          iVar2 = iVar2 + 1;
+          puVar5 = (undefined *)(*(int *)(iVar8 + 4) - iVar2);
+          uVar1 = *puVar5;
+          *puVar5 = *(undefined *)(*(int *)(iVar8 + 4) + iVar7);
+          *(undefined *)(*(int *)(iVar8 + 4) + iVar7) = uVar1;
+        } while (iVar2 < iVar9 / 2);
+      }
+      return 0;
+    }
+    param_5 = param_5 + -1;
+    lVar4 = (**(code **)(iVar8 + 0x14))(param_1,0x20);
+    if (lVar4 != 0) break;
+    iVar9 = iVar9 + 1;
+  }
+  return 1;
+}
+
+/* 000874b0 | Formatting helper used by the bounded formatter. */
+undefined4
+format_string_with_precision
+          (undefined8 param_1,char *param_2,int param_3,long param_4,ulong param_5)
+
+{
+  bool bVar1;
+  char cVar2;
+  int iVar3;
+  long lVar4;
+  int iVar5;
+
+  iVar3 = (int)param_4;
+  if (param_4 == -1) {
+    iVar3 = string_length(param_2);
+  }
+  param_3 = param_3 - iVar3;
+  iVar3 = (int)param_1;
+  if ((param_5 & 1) == 0) {
+    do {
+      bVar1 = param_3 < 1;
+      param_3 = param_3 + -1;
+      if (bVar1) goto LAB_0008753c;
+      lVar4 = (**(code **)(iVar3 + 0x14))(param_1,0x20);
+    } while (lVar4 == 0);
+  }
+  else {
+LAB_0008753c:
+    cVar2 = *param_2;
+    if (param_4 == -1) {
+      while (cVar2 != '\0') {
+        cVar2 = *param_2;
+        param_2 = param_2 + 1;
+        lVar4 = (**(code **)(iVar3 + 0x14))(param_1,cVar2);
+        if (lVar4 != 0) {
+          return 1;
+        }
+        cVar2 = *param_2;
+      }
+    }
+    else {
+      iVar5 = (int)param_4 + -1;
+      if ((cVar2 != '\0') && (iVar5 != -1)) {
+        cVar2 = *param_2;
+        while( true ) {
+          param_2 = param_2 + 1;
+          lVar4 = (**(code **)(iVar3 + 0x14))(param_1,cVar2);
+          if (lVar4 != 0) {
+            return 1;
+          }
+          iVar5 = iVar5 + -1;
+          if ((*param_2 == '\0') || (iVar5 == -1)) break;
+          cVar2 = *param_2;
+        }
+      }
+    }
+    if ((param_5 & 1) == 0) {
+      return 0;
+    }
+    do {
+      bVar1 = param_3 < 1;
+      param_3 = param_3 + -1;
+      if (bVar1) {
+        return 0;
+      }
+      lVar4 = (**(code **)(iVar3 + 0x14))(param_1,0x20);
+    } while (lVar4 == 0);
+  }
+  return 1;
+}
+
+/* 000876d8 | Parse a format string and emit through callbacks. */
+undefined8 format_core(undefined8 param_1,byte *param_2,int *param_3)
+
+{
+  byte bVar1;
+  code *pcVar2;
+  long lVar3;
+  int iVar4;
+  int iVar5;
+  undefined8 uVar6;
+  ulong uVar7;
+  uint uVar8;
+  byte *pbVar9;
+  int iVar10;
+
+  do {
+    uVar8 = (uint)*param_2;
+    param_2 = param_2 + 1;
+    if (uVar8 == 0) {
+      return 0;
+    }
+    iVar10 = (int)param_1;
+    if (uVar8 == 0x25) {
+      uVar7 = 0;
+      iVar4 = 0;
+      iVar5 = -1;
+      uVar6 = 0;
+      while( true ) {
+        uVar8 = (uint)*param_2;
+        pbVar9 = param_2 + 1;
+        if (uVar8 == 0) break;
+        if (uVar8 == 0x2d) {
+          uVar7 = uVar7 | 1;
+          param_2 = pbVar9;
+        }
+        else if (uVar8 == 0x2b) {
+          uVar7 = uVar7 | 2;
+          param_2 = pbVar9;
+        }
+        else if (uVar8 == 0x20) {
+          uVar7 = uVar7 | 4;
+          param_2 = pbVar9;
+        }
+        else if (uVar8 == 0x23) {
+          uVar7 = uVar7 | 8;
+          param_2 = pbVar9;
+        }
+        else {
+          if (uVar8 != 0x30) break;
+          uVar7 = uVar7 | 0x10;
+          param_2 = pbVar9;
+        }
+      }
+      if ((uVar7 & 6) == 6) {
+        uVar7 = uVar7 ^ 4;
+      }
+      if ((uVar7 & 0x11) == 0x11) {
+        uVar7 = uVar7 ^ 0x10;
+      }
+      if (*param_2 - 0x30 < 10) {
+        do {
+          iVar4 = iVar4 * 10 + uVar8;
+          bVar1 = *pbVar9;
+          uVar8 = (uint)bVar1;
+          iVar4 = iVar4 + -0x30;
+          pbVar9 = pbVar9 + 1;
+        } while (bVar1 - 0x30 < 10);
+      }
+      else if (uVar8 == 0x2a) {
+        uVar8 = (uint)*pbVar9;
+        iVar4 = *param_3;
+        pbVar9 = param_2 + 2;
+        param_3 = param_3 + 2;
+      }
+      param_2 = pbVar9;
+      if (uVar8 == 0x2e) {
+        uVar8 = (uint)*pbVar9;
+        iVar5 = 0;
+        param_2 = pbVar9 + 1;
+        if (*pbVar9 - 0x30 < 10) {
+          do {
+            iVar5 = iVar5 * 10 + uVar8;
+            bVar1 = *param_2;
+            uVar8 = (uint)bVar1;
+            iVar5 = iVar5 + -0x30;
+            param_2 = param_2 + 1;
+          } while (bVar1 - 0x30 < 10);
+        }
+        else if (uVar8 == 0x2a) {
+          uVar8 = (uint)*param_2;
+          iVar5 = *param_3;
+          param_2 = pbVar9 + 2;
+          param_3 = param_3 + 2;
+        }
+      }
+      if (uVar8 == 0x68) {
+        bVar1 = *param_2;
+LAB_00087898:
+        uVar8 = (uint)bVar1;
+        param_2 = param_2 + 1;
+      }
+      else if (uVar8 == 0x6c) {
+        bVar1 = *param_2;
+        uVar6 = 1;
+        goto LAB_00087898;
+      }
+      if (uVar8 < 0x79) {
+                    /* WARNING: Could not recover jumptable at 0x000878b8. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+        uVar6 = (*(code *)(&PTR_LAB_00095d80)[uVar8])();
+        return uVar6;
+      }
+      lVar3 = (**(code **)(iVar10 + 0x14))(param_1,0x25,iVar4,0x2d,uVar6,iVar5,uVar7);
+      if (lVar3 != 0) {
+        return 0xffffffffffffffff;
+      }
+      pcVar2 = *(code **)(iVar10 + 0x14);
+    }
+    else {
+      pcVar2 = *(code **)(iVar10 + 0x14);
+    }
+    lVar3 = (*pcVar2)(param_1,uVar8);
+    if (lVar3 != 0) {
+      return 0xffffffffffffffff;
+    }
+  } while( true );
+}
+
+/* 00087b30 | True when requested write exceeds the output buffer. */
+bool buffer_bounds_check(int param_1,int param_2)
+
+{
+  return *(uint *)(param_1 + 8) < (uint)(*(int *)(param_1 + 4) + param_2);
+}
+
+/* 00087b48 | Append one character when it fits. */
+bool buffer_put_char(undefined8 param_1,undefined param_2)
+
+{
+  undefined *puVar1;
+  long lVar2;
+
+  lVar2 = buffer_bounds_check(param_1,1);
+  if (lVar2 == 0) {
+    puVar1 = *(undefined **)((int)param_1 + 4);
+    *puVar1 = param_2;
+    *(undefined **)((int)param_1 + 4) = puVar1 + 1;
+  }
+  return lVar2 != 0;
+}
+
+/* 00087b98 | Bounded printf formatter using buffer callbacks. */
+int vsnprintf_bounded(undefined *param_1,int param_2,undefined8 param_3,undefined8 param_4)
+
+{
+  long lVar1;
+  undefined *local_40;
+  undefined *local_3c;
+  undefined *local_38;
+  int local_34;
+  undefined4 local_30;
+  code *local_2c;
+  code *local_28;
+
+  local_38 = param_1 + param_2 + -1;
+  local_28 = buffer_bounds_check;
+  local_2c = buffer_put_char;
+  local_30 = 0;
+  local_40 = param_1;
+  local_3c = param_1;
+  local_34 = param_2;
+  lVar1 = format_core(&local_40,param_3,param_4);
+  *local_3c = 0;
+  if (lVar1 == 0) {
+    param_2 = (int)local_3c - (int)local_40;
+  }
+  return param_2;
+}
+
+/* 00087c20 | Run queued callbacks from a global list. */
+void run_callback_list(void)
+
+{
+  int iVar1;
+  code **ppcVar2;
+
+  iVar1 = *(int *)PTR_DAT_00095b04;
+  ppcVar2 = (code **)PTR_DAT_00095b04;
+  while (iVar1 != 0) {
+    PTR_DAT_00095b04 = (undefined *)(ppcVar2 + 1);
+    (**ppcVar2)();
+    ppcVar2 = (code **)PTR_DAT_00095b04;
+    iVar1 = *(int *)PTR_DAT_00095b04;
+  }
+  PTR_DAT_00095b04 = (undefined *)ppcVar2;
+  return;
+}
+
+/* 00087c78 | Run one callback table entry. */
+void run_callback_slot(void)
+
+{
+  int iVar1;
+  code *pcVar2;
+  code **ppcVar3;
+  int iVar4;
+
+  iVar4 = DAT_00096208;
+  if ((DAT_00096208 == -1) && (iVar4 = 0, DAT_0009620c != 0)) {
+    iVar1 = 1;
+    do {
+      iVar4 = iVar1;
+      iVar1 = iVar4 + 1;
+    } while ((&DAT_00096208)[iVar4 + 1] != 0);
+  }
+  if (iVar4 != 0) {
+    ppcVar3 = (code **)(&DAT_00096208 + iVar4);
+    pcVar2 = *ppcVar3;
+    while( true ) {
+      iVar4 = iVar4 + -1;
+      ppcVar3 = ppcVar3 + -1;
+      (*pcVar2)();
+      if (iVar4 == 0) break;
+      pcVar2 = *ppcVar3;
+    }
+  }
+  return;
+}
+
+/* 00087d48 | Primary floating-point to text conversion helper. */
+ulong format_floating_point(long param_1,long param_2)
+
+{
+  int iVar1;
+  int iVar2;
+  uint uVar3;
+  uint uVar4;
+  uint uVar5;
+  uint uVar6;
+  ulong uVar7;
+  uint uVar8;
+  uint uVar9;
+  int iVar10;
+  ulong uVar11;
+  int iVar12;
+  ulong uVar13;
+  uint uVar14;
+  ulong uVar15;
+  long lVar16;
+  ulong uVar17;
+
+  uVar7 = param_2 >> 0x20;
+  uVar13 = param_1 >> 0x20;
+  uVar8 = (uint)param_2;
+  uVar11 = (ulong)(int)uVar8;
+  uVar14 = (uint)param_1;
+  uVar15 = (ulong)(int)uVar14;
+  uVar6 = (uint)((ulong)param_1 >> 0x20);
+  uVar3 = (uint)((ulong)param_2 >> 0x20);
+  if (uVar7 == 0) {
+    if (uVar11 <= uVar13) {
+      if (uVar11 == 0) {
+        trap(7);
+        uVar11 = (ulong)(1 / (int)uVar3);
+      }
+      if (uVar11 < 0x10000) {
+        iVar2 = 8;
+        if (uVar11 < 0x100) {
+          iVar2 = 0;
+        }
+      }
+      else {
+        iVar2 = 0x18;
+        if (uVar11 < 0x1000000) {
+          iVar2 = 0x10;
+        }
+      }
+      uVar8 = (uint)uVar11;
+      uVar3 = 0x20 - ((uint)(byte)(&DAT_00095f68)[uVar8 >> iVar2] + iVar2);
+      if (uVar3 == 0) {
+        iVar12 = uVar6 - uVar8;
+        uVar7 = 1;
+        uVar6 = uVar8 >> 0x10;
+        uVar8 = uVar8 & 0xffff;
+      }
+      else {
+        uVar9 = uVar8 << (uVar3 & 0x1f);
+        uVar11 = (ulong)(int)uVar9;
+        uVar4 = uVar6 >> (0x20 - uVar3 & 0x1f);
+        uVar15 = (ulong)(int)(uVar14 << (uVar3 & 0x1f));
+        uVar3 = uVar6 << (uVar3 & 0x1f) | uVar14 >> (0x20 - uVar3 & 0x1f);
+        uVar6 = uVar9 >> 0x10;
+        iVar2 = (int)uVar4 / (int)uVar6;
+        lVar16 = (long)iVar2;
+        uVar8 = uVar9 & 0xffff;
+        if (uVar6 == 0) {
+          trap(7);
+        }
+        iVar12 = iVar2 * uVar8;
+        uVar7 = ((long)((int)uVar4 % (int)uVar6) << 0x30) >> 0x20 | (long)(int)(uVar3 >> 0x10);
+        iVar1 = (int)uVar7;
+        if (uVar7 < (ulong)(long)iVar12) {
+          iVar1 = iVar1 + uVar9;
+          lVar16 = (long)(iVar2 + -1);
+          if (uVar11 <= (ulong)(long)iVar1) {
+            if ((ulong)(long)iVar12 <= (ulong)(long)iVar1) {
+              iVar1 = iVar1 - iVar12;
+              goto LAB_00087fe4;
+            }
+            lVar16 = (long)(iVar2 + -2);
+            iVar1 = iVar1 + uVar9;
+          }
+          iVar1 = iVar1 - iVar12;
+        }
+        else {
+          iVar1 = iVar1 - iVar12;
+        }
+LAB_00087fe4:
+        if (uVar6 == 0) {
+          trap(7);
+        }
+        iVar2 = iVar1 / (int)uVar6;
+        uVar7 = (ulong)iVar2;
+        iVar12 = iVar2 * uVar8;
+        uVar13 = ((long)(iVar1 % (int)uVar6) << 0x30) >> 0x20 | (long)(int)uVar3 & 0xffffU;
+        if (uVar13 < (ulong)(long)iVar12) {
+          iVar1 = (int)uVar13 + uVar9;
+          uVar13 = (ulong)iVar1;
+          uVar7 = (ulong)(iVar2 + -1);
+          if ((uVar11 <= uVar13) && (uVar13 < (ulong)(long)iVar12)) {
+            uVar7 = (ulong)(iVar2 + -2);
+            uVar13 = (ulong)(int)(iVar1 + uVar9);
+          }
+        }
+        iVar12 = (int)uVar13 - iVar12;
+        uVar7 = (lVar16 << 0x30) >> 0x20 | uVar7;
+      }
+      iVar2 = iVar12 / (int)uVar6;
+      lVar16 = (long)iVar2;
+      if (uVar6 == 0) {
+        trap(7);
+      }
+      iVar1 = iVar2 * uVar8;
+      uVar13 = ((long)(iVar12 % (int)uVar6) << 0x30) >> 0x20 | (long)(int)((uint)uVar15 >> 0x10);
+      iVar12 = (int)uVar13;
+      iVar10 = (int)uVar11;
+      if (uVar13 < (ulong)(long)iVar1) {
+        iVar12 = iVar12 + iVar10;
+        lVar16 = (long)(iVar2 + -1);
+        if (uVar11 <= (ulong)(long)iVar12) {
+          if ((ulong)(long)iVar1 <= (ulong)(long)iVar12) {
+            iVar12 = iVar12 - iVar1;
+            goto LAB_000880c4;
+          }
+          lVar16 = (long)(iVar2 + -2);
+          iVar12 = iVar12 + iVar10;
+        }
+        iVar12 = iVar12 - iVar1;
+      }
+      else {
+        iVar12 = iVar12 - iVar1;
+      }
+LAB_000880c4:
+      if (uVar6 == 0) {
+        trap(7);
+      }
+      iVar2 = iVar12 / (int)uVar6;
+      uVar17 = (ulong)iVar2;
+      uVar13 = ((long)(iVar12 % (int)uVar6) << 0x30) >> 0x20 | uVar15 & 0xffff;
+      uVar15 = (ulong)((int)uVar13 + iVar10);
+      if (((uVar13 < (ulong)(long)(int)(iVar2 * uVar8)) &&
+          (uVar17 = (ulong)(iVar2 + -1), uVar11 <= uVar15)) &&
+         (uVar15 < (ulong)(long)(int)(iVar2 * uVar8))) {
+        uVar17 = (ulong)(iVar2 + -2);
+      }
+      uVar17 = (lVar16 << 0x30) >> 0x20 | uVar17;
+      goto LAB_00088304;
+    }
+    if (uVar11 < 0x10000) {
+      iVar2 = 8;
+      if (uVar11 < 0x100) {
+        iVar2 = 0;
+      }
+    }
+    else {
+      iVar2 = 0x18;
+      if (uVar11 < 0x1000000) {
+        iVar2 = 0x10;
+      }
+    }
+    uVar3 = 0x20 - ((uint)(byte)(&DAT_00095f68)[uVar8 >> iVar2] + iVar2);
+    if (uVar3 != 0) {
+      uVar11 = (ulong)(int)(uVar8 << (uVar3 & 0x1f));
+      uVar13 = (ulong)(int)(uVar6 << (uVar3 & 0x1f) | uVar14 >> (0x20 - uVar3 & 0x1f));
+      uVar15 = (ulong)(int)(uVar14 << (uVar3 & 0x1f));
+    }
+    uVar8 = (uint)uVar11;
+    uVar3 = uVar8 >> 0x10;
+    iVar2 = (int)uVar13 / (int)uVar3;
+    lVar16 = (long)iVar2;
+    if (uVar3 == 0) {
+      trap(7);
+    }
+    iVar12 = iVar2 * (uVar8 & 0xffff);
+    uVar7 = ((long)((int)uVar13 % (int)uVar3) << 0x30) >> 0x20 | (long)(int)((uint)uVar15 >> 0x10);
+    iVar1 = (int)uVar7;
+    if (uVar7 < (ulong)(long)iVar12) {
+      iVar1 = iVar1 + uVar8;
+      lVar16 = (long)(iVar2 + -1);
+      if (uVar11 <= (ulong)(long)iVar1) {
+        if ((ulong)(long)iVar12 <= (ulong)(long)iVar1) {
+          iVar1 = iVar1 - iVar12;
+          goto LAB_00087e54;
+        }
+        lVar16 = (long)(iVar2 + -2);
+        iVar1 = iVar1 + uVar8;
+      }
+      iVar1 = iVar1 - iVar12;
+    }
+    else {
+      iVar1 = iVar1 - iVar12;
+    }
+LAB_00087e54:
+    if (uVar3 == 0) {
+      trap(7);
+    }
+    iVar2 = iVar1 / (int)uVar3;
+    uVar17 = (ulong)iVar2;
+    uVar7 = (ulong)(int)(iVar2 * (uVar8 & 0xffff));
+    uVar13 = ((long)(iVar1 % (int)uVar3) << 0x30) >> 0x20 | uVar15 & 0xffff;
+    uVar15 = (ulong)(int)((int)uVar13 + uVar8);
+    if (((uVar13 < uVar7) && (uVar17 = (ulong)(iVar2 + -1), uVar11 <= uVar15)) && (uVar15 < uVar7))
+    {
+      uVar17 = (ulong)(iVar2 + -2);
+    }
+    uVar17 = (lVar16 << 0x30) >> 0x20 | uVar17;
+  }
+  else if (uVar13 < uVar7) {
+    uVar17 = 0;
+  }
+  else {
+    if (uVar7 < 0x10000) {
+      iVar2 = 8;
+      if (uVar7 < 0x100) {
+        iVar2 = 0;
+      }
+    }
+    else {
+      iVar2 = 0x18;
+      if (uVar7 < 0x1000000) {
+        iVar2 = 0x10;
+      }
+    }
+    uVar4 = 0x20 - ((uint)(byte)(&DAT_00095f68)[uVar3 >> iVar2] + iVar2);
+    if (uVar4 == 0) {
+      uVar17 = 1;
+      if ((uVar13 <= uVar7) && (uVar17 = 0, uVar11 <= uVar15)) {
+        uVar17 = 1;
+      }
+    }
+    else {
+      uVar9 = 0x20 - uVar4;
+      uVar5 = uVar6 >> (uVar9 & 0x1f);
+      uVar6 = uVar6 << (uVar4 & 0x1f) | uVar14 >> (uVar9 & 0x1f);
+      uVar3 = uVar3 << (uVar4 & 0x1f) | uVar8 >> (uVar9 & 0x1f);
+      uVar9 = uVar3 >> 0x10;
+      iVar2 = (int)uVar5 / (int)uVar9;
+      lVar16 = (long)iVar2;
+      if (uVar9 == 0) {
+        trap(7);
+      }
+      iVar12 = iVar2 * (uVar3 & 0xffff);
+      uVar7 = ((long)((int)uVar5 % (int)uVar9) << 0x30) >> 0x20 | (long)(int)(uVar6 >> 0x10);
+      iVar1 = (int)uVar7;
+      if (uVar7 < (ulong)(long)iVar12) {
+        iVar1 = iVar1 + uVar3;
+        lVar16 = (long)(iVar2 + -1);
+        if ((ulong)(long)(int)uVar3 <= (ulong)(long)iVar1) {
+          if ((ulong)(long)iVar12 <= (ulong)(long)iVar1) {
+            iVar1 = iVar1 - iVar12;
+            goto LAB_00088254;
+          }
+          lVar16 = (long)(iVar2 + -2);
+          iVar1 = iVar1 + uVar3;
+        }
+        iVar1 = iVar1 - iVar12;
+      }
+      else {
+        iVar1 = iVar1 - iVar12;
+      }
+LAB_00088254:
+      if (uVar9 == 0) {
+        trap(7);
+      }
+      iVar2 = iVar1 / (int)uVar9;
+      uVar17 = (ulong)iVar2;
+      iVar12 = iVar2 * (uVar3 & 0xffff);
+      uVar7 = ((long)(iVar1 % (int)uVar9) << 0x30) >> 0x20 | (long)(int)uVar6 & 0xffffU;
+      if (uVar7 < (ulong)(long)iVar12) {
+        iVar1 = (int)uVar7 + uVar3;
+        uVar7 = (ulong)iVar1;
+        uVar17 = (ulong)(iVar2 + -1);
+        if (((ulong)(long)(int)uVar3 <= uVar7) && (uVar7 < (ulong)(long)iVar12)) {
+          uVar7 = (ulong)(int)(iVar1 + uVar3);
+          uVar17 = (ulong)(iVar2 + -2);
+        }
+      }
+      uVar6 = (int)uVar7 - iVar12;
+      uVar17 = (lVar16 << 0x30) >> 0x20 | uVar17;
+      lVar16 = (uVar17 & 0xffffffff) * (ulong)(uVar8 << (uVar4 & 0x1f));
+      uVar3 = (uint)((ulong)lVar16 >> 0x20);
+      if (uVar6 < uVar3) {
+        uVar17 = (ulong)((int)uVar17 + -1);
+      }
+      else {
+        uVar7 = 0;
+        if ((uVar3 != uVar6) || ((uint)lVar16 <= uVar14 << (uVar4 & 0x1f))) goto LAB_00088304;
+        uVar17 = (ulong)((int)uVar17 + -1);
+      }
+    }
+  }
+  uVar7 = 0;
+LAB_00088304:
+  return uVar17 & 0xffffffff | uVar7 << 0x20;
+}
+
+/* 00088318 | Alternative floating-point formatting helper. */
+ulong format_floating_point_alt(ulong param_1,long param_2)
+
+{
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  uint uVar4;
+  uint uVar5;
+  uint uVar6;
+  uint uVar7;
+  uint uVar8;
+  ulong uVar9;
+  ulong uVar10;
+  uint uVar11;
+  ulong uVar12;
+  uint uVar13;
+  ulong uVar14;
+  uint uVar15;
+  long lVar16;
+  ulong local_30;
+
+  uVar10 = param_2 >> 0x20;
+  uVar12 = (long)param_1 >> 0x20;
+  uVar7 = (uint)param_2;
+  uVar9 = (ulong)(int)uVar7;
+  uVar13 = (uint)param_1;
+  uVar14 = (ulong)(int)uVar13;
+  uVar11 = (uint)(param_1 >> 0x20);
+  uVar15 = (uint)((ulong)param_2 >> 0x20);
+  if (uVar10 == 0) {
+    if (uVar12 < uVar9) {
+      if (uVar9 < 0x10000) {
+        iVar2 = 8;
+        if (uVar9 < 0x100) {
+          iVar2 = 0;
+        }
+      }
+      else {
+        iVar2 = 0x18;
+        if (uVar9 < 0x1000000) {
+          iVar2 = 0x10;
+        }
+      }
+      uVar15 = 0x20 - ((uint)(byte)(&DAT_00096068)[uVar7 >> iVar2] + iVar2);
+      if (uVar15 != 0) {
+        uVar9 = (ulong)(int)(uVar7 << (uVar15 & 0x1f));
+        uVar12 = (ulong)(int)(uVar11 << (uVar15 & 0x1f) | uVar13 >> (0x20 - uVar15 & 0x1f));
+        uVar14 = (ulong)(int)(uVar13 << (uVar15 & 0x1f));
+      }
+      uVar13 = (uint)uVar9 >> 0x10;
+      uVar7 = (uint)uVar9 & 0xffff;
+      iVar1 = (int)uVar12 / (int)uVar13;
+      iVar2 = (int)uVar12 % (int)uVar13;
+    }
+    else {
+      if (uVar9 == 0) {
+        trap(7);
+        uVar9 = (ulong)(1 / (int)uVar15);
+      }
+      if (uVar9 < 0x10000) {
+        iVar2 = 8;
+        if (uVar9 < 0x100) {
+          iVar2 = 0;
+        }
+      }
+      else {
+        iVar2 = 0x18;
+        if (uVar9 < 0x1000000) {
+          iVar2 = 0x10;
+        }
+      }
+      uVar7 = (uint)uVar9;
+      uVar15 = 0x20 - ((uint)(byte)(&DAT_00096068)[uVar7 >> iVar2] + iVar2);
+      if (uVar15 == 0) {
+        iVar2 = uVar11 - uVar7;
+        uVar13 = uVar7 >> 0x10;
+        uVar7 = uVar7 & 0xffff;
+      }
+      else {
+        uVar5 = uVar11 >> (0x20 - uVar15 & 0x1f);
+        uVar11 = uVar11 << (uVar15 & 0x1f) | uVar13 >> (0x20 - uVar15 & 0x1f);
+        uVar8 = uVar7 << (uVar15 & 0x1f);
+        uVar9 = (ulong)(int)uVar8;
+        uVar14 = (ulong)(int)(uVar13 << (uVar15 & 0x1f));
+        uVar13 = uVar8 >> 0x10;
+        uVar7 = uVar8 & 0xffff;
+        if (uVar13 == 0) {
+          trap(7);
+        }
+        iVar2 = ((int)uVar5 / (int)uVar13) * uVar7;
+        uVar10 = ((long)((int)uVar5 % (int)uVar13) << 0x30) >> 0x20 | (long)(int)(uVar11 >> 0x10);
+        iVar1 = (int)uVar10;
+        if (uVar10 < (ulong)(long)iVar2) {
+          iVar1 = iVar1 + uVar8;
+          if ((ulong)(long)iVar1 < uVar9) {
+            iVar1 = iVar1 - iVar2;
+          }
+          else {
+            if ((ulong)(long)iVar1 < (ulong)(long)iVar2) {
+              iVar1 = iVar1 + uVar8;
+            }
+            iVar1 = iVar1 - iVar2;
+          }
+        }
+        else {
+          iVar1 = iVar1 - iVar2;
+        }
+        if (uVar13 == 0) {
+          trap(7);
+        }
+        iVar3 = (iVar1 / (int)uVar13) * uVar7;
+        uVar10 = ((long)(iVar1 % (int)uVar13) << 0x30) >> 0x20 | (long)(int)uVar11 & 0xffffU;
+        iVar2 = (int)uVar10;
+        if (uVar10 < (ulong)(long)iVar3) {
+          iVar1 = iVar2 + uVar8;
+          iVar2 = iVar1 - iVar3;
+          if (uVar9 <= (ulong)(long)iVar1) {
+            if ((ulong)(long)iVar1 < (ulong)(long)iVar3) {
+              iVar1 = iVar1 + uVar8;
+            }
+            iVar2 = iVar1 - iVar3;
+          }
+        }
+        else {
+          iVar2 = iVar2 - iVar3;
+        }
+      }
+      iVar1 = iVar2 / (int)uVar13;
+      iVar2 = iVar2 % (int)uVar13;
+    }
+    if (uVar13 == 0) {
+      trap(7);
+    }
+    iVar1 = iVar1 * uVar7;
+    uVar10 = ((long)iVar2 << 0x30) >> 0x20 | (long)(int)((uint)uVar14 >> 0x10);
+    iVar2 = (int)uVar10;
+    iVar3 = (int)uVar9;
+    if (uVar10 < (ulong)(long)iVar1) {
+      iVar2 = iVar2 + iVar3;
+      if ((ulong)(long)iVar2 < uVar9) {
+        iVar2 = iVar2 - iVar1;
+      }
+      else {
+        if ((ulong)(long)iVar2 < (ulong)(long)iVar1) {
+          iVar2 = iVar2 + iVar3;
+        }
+        iVar2 = iVar2 - iVar1;
+      }
+    }
+    else {
+      iVar2 = iVar2 - iVar1;
+    }
+    if (uVar13 == 0) {
+      trap(7);
+    }
+    iVar1 = (iVar2 / (int)uVar13) * uVar7;
+    uVar14 = ((long)(iVar2 % (int)uVar13) << 0x30) >> 0x20 | uVar14 & 0xffff;
+    if (uVar14 < (ulong)(long)iVar1) {
+      iVar2 = (int)uVar14 + iVar3;
+      uVar14 = (ulong)iVar2;
+      if ((uVar9 <= uVar14) && (uVar14 < (ulong)(long)iVar1)) {
+        uVar14 = (ulong)(iVar2 + iVar3);
+      }
+    }
+    if (&stack0x00000000 == (undefined *)0x30) {
+      return local_30;
+    }
+    return (ulong)((uint)((int)uVar14 - iVar1) >> (uVar15 & 0x1f));
+  }
+  if (uVar12 < uVar10) {
+    return param_1 & 0xffffffff | uVar12 << 0x20;
+  }
+  if (uVar10 < 0x10000) {
+    iVar2 = 8;
+    if (uVar10 < 0x100) {
+      iVar2 = 0;
+    }
+  }
+  else {
+    iVar2 = 0x18;
+    if (uVar10 < 0x1000000) {
+      iVar2 = 0x10;
+    }
+  }
+  uVar5 = 0x20 - ((uint)(byte)(&DAT_00096068)[uVar15 >> iVar2] + iVar2);
+  uVar8 = 0x20 - uVar5;
+  if (uVar5 == 0) {
+    if ((uVar10 < uVar12) || (uVar9 <= uVar14)) {
+      uVar12 = (ulong)(int)((uVar11 - uVar15) - (uint)(uVar14 < (ulong)(long)(int)(uVar13 - uVar7)))
+      ;
+      uVar14 = (long)(int)(uVar13 - uVar7);
+    }
+    if (&stack0x00000000 == (undefined *)0x30) {
+      return local_30;
+    }
+    return uVar14 & 0xffffffff | uVar12 << 0x20;
+  }
+  uVar6 = uVar11 >> (uVar8 & 0x1f);
+  uVar11 = uVar11 << (uVar5 & 0x1f) | uVar13 >> (uVar8 & 0x1f);
+  uVar15 = uVar15 << (uVar5 & 0x1f) | uVar7 >> (uVar8 & 0x1f);
+  uVar7 = uVar7 << (uVar5 & 0x1f);
+  uVar13 = uVar13 << (uVar5 & 0x1f);
+  uVar4 = uVar15 >> 0x10;
+  iVar2 = (int)uVar6 / (int)uVar4;
+  lVar16 = (long)iVar2;
+  if (uVar4 == 0) {
+    trap(7);
+  }
+  iVar1 = iVar2 * (uVar15 & 0xffff);
+  uVar14 = ((long)((int)uVar6 % (int)uVar4) << 0x30) >> 0x20 | (long)(int)(uVar11 >> 0x10);
+  iVar3 = (int)uVar14;
+  if (uVar14 < (ulong)(long)iVar1) {
+    iVar3 = iVar3 + uVar15;
+    lVar16 = (long)(iVar2 + -1);
+    if ((ulong)(long)(int)uVar15 <= (ulong)(long)iVar3) {
+      if ((ulong)(long)iVar1 <= (ulong)(long)iVar3) {
+        iVar3 = iVar3 - iVar1;
+        goto LAB_0008875c;
+      }
+      lVar16 = (long)(iVar2 + -2);
+      iVar3 = iVar3 + uVar15;
+    }
+    iVar3 = iVar3 - iVar1;
+  }
+  else {
+    iVar3 = iVar3 - iVar1;
+  }
+LAB_0008875c:
+  if (uVar4 == 0) {
+    trap(7);
+  }
+  iVar2 = iVar3 / (int)uVar4;
+  uVar9 = (ulong)iVar2;
+  iVar1 = iVar2 * (uVar15 & 0xffff);
+  uVar14 = ((long)(iVar3 % (int)uVar4) << 0x30) >> 0x20 | (long)(int)uVar11 & 0xffffU;
+  if (uVar14 < (ulong)(long)iVar1) {
+    iVar3 = (int)uVar14 + uVar15;
+    uVar14 = (ulong)iVar3;
+    uVar9 = (ulong)(iVar2 + -1);
+    if (((ulong)(long)(int)uVar15 <= uVar14) && (uVar14 < (ulong)(long)iVar1)) {
+      uVar9 = (ulong)(iVar2 + -2);
+      uVar14 = (ulong)(int)(iVar3 + uVar15);
+    }
+  }
+  uVar6 = (int)uVar14 - iVar1;
+  lVar16 = (((lVar16 << 0x30) >> 0x20 | uVar9) & 0xffffffff) * (ulong)uVar7;
+  uVar11 = (uint)lVar16;
+  uVar4 = (uint)((ulong)lVar16 >> 0x20);
+  uVar7 = uVar11 - uVar7;
+  if ((uVar6 < uVar4) || ((uVar4 == uVar6 && (uVar13 < uVar11)))) {
+    lVar16 = CONCAT44((uVar4 - uVar15) - (uint)(uVar11 < uVar7),uVar7);
+  }
+  uVar7 = uVar13 - (int)lVar16;
+  if (&stack0x00000000 != (undefined *)0x30) {
+    uVar15 = (uVar6 - (int)((ulong)lVar16 >> 0x20)) - (uint)(uVar13 < uVar7);
+    local_30 = CONCAT44(uVar15 >> (uVar5 & 0x1f),uVar15 << (uVar8 & 0x1f) | uVar7 >> (uVar5 & 0x1f))
+    ;
+  }
+  return local_30;
+}

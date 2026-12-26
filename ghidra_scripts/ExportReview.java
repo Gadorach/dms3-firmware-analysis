@@ -16,6 +16,7 @@ public class ExportReview extends GhidraScript {
         var rows = new LinkedHashMap<Function, String[]>();
         var names = new HashSet<String>();
         var globals = new LinkedHashMap<String, String>();
+        var pending = new java.util.ArrayList<String[]>();
         for (String line : Files.readAllLines(Path.of(args[0]))) {
             if (line.isBlank() || line.startsWith("#")) continue;
             String[] row = line.split("\\s+", 4);
@@ -24,10 +25,18 @@ public class ExportReview extends GhidraScript {
                     throw new IllegalArgumentException(line);
                 continue;
             }
+            if (row.length != 4 || !names.add(row[2]) ||
+                !(row[1].equals("label") || row[1].equals("view")))
+                throw new IllegalArgumentException(line);
             Function fn = getFunctionAt(toAddr(Long.parseLong(row[0], 16)));
-            if (row.length != 4 || fn == null || !names.add(row[2]) ||
-                !(row[1].equals("label") || row[1].equals("view")) ||
-                rows.put(fn, row) != null) throw new IllegalArgumentException(line);
+            if (fn == null) {
+                // Some isolated entry points (for example a helper copied by the
+                // boot code) are not found by automatic analysis.  Add them only
+                // when the map explicitly calls them out.
+                fn = createFunction(toAddr(Long.parseLong(row[0], 16)), row[2]);
+                if (fn == null) throw new IllegalArgumentException("cannot create function: " + line);
+            }
+            if (rows.put(fn, row) != null) throw new IllegalArgumentException(line);
             String old = fn.getName();
             if (!(old.equals(row[2]) || old.equals("entry") || old.startsWith("FUN_")
                 || old.startsWith("thunk_FUN_"))) throw new IllegalStateException(old);

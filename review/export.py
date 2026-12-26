@@ -7,20 +7,23 @@ import tempfile
 
 HERE = Path(__file__).resolve().parent
 INPUTS = {
-    "firmware": ("eeload.elf", "0x9e170"),
-    "updater": ("payload.elf", "0x1678f0"),
-    "menu": ("configmenu.elf", "0x645bf0"),
-    "launcher": ("UPGRADE.ELF", "0x1b22ff0"),
+    "firmware": ("eeload.elf", "0x9e170", "r5900:LE:32:default"),
+    "updater": ("payload.elf", "0x1678f0", "r5900:LE:32:default"),
+    "menu": ("configmenu.elf", "0x645bf0", "r5900:LE:32:default"),
+    "launcher": ("UPGRADE.ELF", "0x1b22ff0", "r5900:LE:32:default"),
+    "kernel_patch": ("embedded/kernel_patch.elf", None, "r5900:LE:32:default"),
+    "resident": ("embedded/resident.elf", None, "r5900:LE:32:default"),
+    "iop_helper": ("embedded/iop_helper.elf", None, "MIPS:LE:32:default"),
 }
 
 
 def export(name):
-    source, gp = INPUTS[name]
+    source, gp, processor = INPUTS[name]
     with tempfile.TemporaryDirectory(prefix="dms3-") as temp:
         output = Path(temp) / f"{name}.c"
         command = [
             sys.argv[1], temp, name, "-import", HERE.parent / "artifacts/v2.4b7" / source,
-            "-processor", "r5900:LE:32:default", "-cspec", "default",
+            "-processor", processor, "-cspec", "default",
             "-scriptPath", HERE.parent / "ghidra_scripts", "-max-cpu", "2",
         ]
         if gp:

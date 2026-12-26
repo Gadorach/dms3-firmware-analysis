@@ -90,3 +90,108 @@
 0063dc88 data sector_bytes Set by revision detection.
 0063dc90 data update_bytes Set by revision detection.
 0063dc94 data update_base Set by revision detection.
+
+00601fb0 view read_cpu_status Shared GUI/GS/SIF library routine matching updater read_cpu_status by body size and mnemonic sequence (12 bytes).
+00601fc0 view write_cpu_status Shared GUI/GS/SIF library routine matching updater write_cpu_status by body size and mnemonic sequence (12 bytes).
+00601fd0 view select_kernel_mode Shared GUI/GS/SIF library routine matching updater select_kernel_mode by body size and mnemonic sequence (40 bytes).
+00601ff8 view select_user_mode Shared GUI/GS/SIF library routine matching updater select_user_mode by body size and mnemonic sequence (44 bytes).
+00602648 view select_display_buffer Shared GUI/GS/SIF library routine matching updater select_display_buffer by body size and mnemonic sequence (372 bytes).
+006027d0 view submit_frame Shared GUI/GS/SIF library routine matching updater submit_frame by body size and mnemonic sequence (12 bytes).
+00602838 view swap_frame_buffers Shared GUI/GS/SIF library routine matching updater swap_frame_buffers by body size and mnemonic sequence (52 bytes).
+00602870 view format_scale_factor_to_float Shared GUI/GS/SIF library routine matching updater format_scale_factor_to_float by body size and mnemonic sequence (112 bytes).
+00602980 view flip_frame_with_packet Shared GUI/GS/SIF library routine matching updater flip_frame_with_packet by body size and mnemonic sequence (36 bytes).
+006029b0 view reset_gs_with_syscall Shared GUI/GS/SIF library routine matching updater reset_gs_with_syscall by body size and mnemonic sequence (92 bytes).
+00602a38 view clear_gs_interrupts Shared GUI/GS/SIF library routine matching updater clear_gs_interrupts by body size and mnemonic sequence (32 bytes).
+00602a78 view init_gs_dma Shared GUI/GS/SIF library routine matching updater init_gs_dma by body size and mnemonic sequence (132 bytes).
+00602b00 view start_gif_dma_transfer Shared GUI/GS/SIF library routine matching updater start_gif_dma_transfer by body size and mnemonic sequence (36 bytes).
+00602b28 view wait_gif_dma_idle Shared GUI/GS/SIF library routine matching updater wait_gif_dma_idle by body size and mnemonic sequence (52 bytes).
+00602b80 view gs_sync_syscall Shared GUI/GS/SIF library routine matching updater gs_sync_syscall by body size and mnemonic sequence (20 bytes).
+00602b98 view reset_gs_csr Shared GUI/GS/SIF library routine matching updater reset_gs_csr by body size and mnemonic sequence (60 bytes).
+006031e0 view next_power_of_two_texture_bound Shared GUI/GS/SIF library routine matching updater next_power_of_two_texture_bound by body size and mnemonic sequence (128 bytes).
+00603260 view texture_object_init Shared GUI/GS/SIF library routine matching updater texture_object_init by body size and mnemonic sequence (176 bytes).
+00603310 view prepare_texture Shared GUI/GS/SIF library routine matching updater prepare_texture by body size and mnemonic sequence (500 bytes).
+00603518 view reset_texture_cache Shared GUI/GS/SIF library routine matching updater reset_texture_cache by body size and mnemonic sequence (40 bytes).
+00603540 view find_texture_node Shared GUI/GS/SIF library routine matching updater find_texture_node by body size and mnemonic sequence (96 bytes).
+006035a0 view last_texture_node Shared GUI/GS/SIF library routine matching updater last_texture_node by body size and mnemonic sequence (76 bytes).
+006035f0 view upload_texture_to_gs Shared GUI/GS/SIF library routine matching updater upload_texture_to_gs by body size and mnemonic sequence (232 bytes).
+006036d8 view map_texture_format Shared GUI/GS/SIF library routine matching updater map_texture_format by body size and mnemonic sequence (84 bytes).
+00603730 view texture_format_data_offset Shared GUI/GS/SIF library routine matching updater texture_format_data_offset by body size and mnemonic sequence (68 bytes).
+00603810 view bind_texture_to_gs Shared GUI/GS/SIF library routine matching updater bind_texture_to_gs by body size and mnemonic sequence (172 bytes).
+00603990 view reset_gs_packet_queue Shared GUI/GS/SIF library routine matching updater reset_gs_packet_queue by body size and mnemonic sequence (16 bytes).
+006039a0 view packet_queue_used Shared GUI/GS/SIF library routine matching updater packet_queue_used by body size and mnemonic sequence (28 bytes).
+006039c0 view dump_gs_packet_stats Shared GUI/GS/SIF library routine matching updater dump_gs_packet_stats by body size and mnemonic sequence (124 bytes).
+00603a40 view swap_gs_packets_cached Version using FlushCache before submitting packet.
+00603ab0 view swap_gs_packets_uncached Version using iFlushCache before submitting packet.
+00603b20 view submit_gs_packet Shared GUI/GS/SIF library routine matching updater submit_gs_packet by body size and mnemonic sequence (60 bytes).
+00603b60 view allocate_gs_packet Shared GUI/GS/SIF library routine matching updater allocate_gs_packet by body size and mnemonic sequence (112 bytes).
+00603ee8 view emit_gs_textured_quad_a Shared GUI/GS/SIF library routine matching updater emit_gs_textured_quad_a by body size and mnemonic sequence (240 bytes).
+00603fd8 view emit_gs_textured_quad_b Shared GUI/GS/SIF library routine matching updater emit_gs_textured_quad_b by body size and mnemonic sequence (184 bytes).
+006041c8 view emit_gs_texture_upload_packet Shared GUI/GS/SIF library routine matching updater emit_gs_texture_upload_packet by body size and mnemonic sequence (680 bytes).
+00604470 view emit_gs_textured_quad_c Shared GUI/GS/SIF library routine matching updater emit_gs_textured_quad_c by body size and mnemonic sequence (420 bytes).
+006047f0 view emit_gs_textured_quad_d Shared GUI/GS/SIF library routine matching updater emit_gs_textured_quad_d by body size and mnemonic sequence (556 bytes).
+00604a20 view emit_textured_sprite Shared GUI/GS/SIF library routine matching updater emit_textured_sprite by body size and mnemonic sequence (276 bytes).
+00604b38 view draw_textured_sprite Shared GUI/GS/SIF library routine matching updater draw_textured_sprite by body size and mnemonic sequence (52 bytes).
+00604df0 view emit_background_quad Shared GUI/GS/SIF library routine matching updater emit_background_quad by body size and mnemonic sequence (380 bytes).
+00605238 view get_gs_frame_buffer Shared GUI/GS/SIF library routine matching updater get_gs_frame_buffer by body size and mnemonic sequence (28 bytes).
+00605258 view set_gs_display_frame Shared GUI/GS/SIF library routine matching updater set_gs_display_frame by body size and mnemonic sequence (152 bytes).
+00605318 view select_frame_packet Shared GUI/GS/SIF library routine matching updater select_frame_packet by body size and mnemonic sequence (72 bytes).
+00605360 view init_gs_display Shared GUI/GS/SIF library routine matching updater init_gs_display by body size and mnemonic sequence (704 bytes).
+006057a8 view emit_gs_textured_quad_e Shared GUI/GS/SIF library routine matching updater emit_gs_textured_quad_e by body size and mnemonic sequence (92 bytes).
+00605808 view latest_pad_sample Shared GUI/GS/SIF library routine matching updater latest_pad_sample by body size and mnemonic sequence (100 bytes).
+006059f0 view end_pad_rpc Shared GUI/GS/SIF library routine matching updater end_pad_rpc by body size and mnemonic sequence (132 bytes).
+00605d18 view get_pad_request_state Shared GUI/GS/SIF library routine matching updater get_pad_request_state by body size and mnemonic sequence (32 bytes).
+00605d38 view pad_set_mode_byte Shared GUI/GS/SIF library routine matching updater pad_set_mode_byte by body size and mnemonic sequence (44 bytes).
+00605dc8 view pad_rpc_command_8000010b Shared GUI/GS/SIF library routine matching updater pad_rpc_command_8000010b by body size and mnemonic sequence (104 bytes).
+00605e30 view pad_rpc_command_8000010c Shared GUI/GS/SIF library routine matching updater pad_rpc_command_8000010c by body size and mnemonic sequence (108 bytes).
+00605ea8 view pad_rpc_command_80000104 Send PADMAN command 0x80000104 with four arguments.
+00606018 view pad_rpc_is_ready Shared GUI/GS/SIF library routine matching updater pad_rpc_is_ready by body size and mnemonic sequence (44 bytes).
+00606048 view pad_rpc_set_actuator_fff Shared GUI/GS/SIF library routine matching updater pad_rpc_set_actuator_fff by body size and mnemonic sequence (28 bytes).
+00606068 view pad_rpc_set_actuator_zero Shared GUI/GS/SIF library routine matching updater pad_rpc_set_actuator_zero by body size and mnemonic sequence (28 bytes).
+00606088 view pad_rpc_command_80000108 Shared GUI/GS/SIF library routine matching updater pad_rpc_command_80000108 by body size and mnemonic sequence (112 bytes).
+006060f8 view pad_rpc_command_80000109 Shared GUI/GS/SIF library routine matching updater pad_rpc_command_80000109 by body size and mnemonic sequence (180 bytes).
+006061b0 view pad_rpc_command_80000102 Shared GUI/GS/SIF library routine matching updater pad_rpc_command_80000102 by body size and mnemonic sequence (180 bytes).
+00606268 view pad_rpc_command_80000107 Shared GUI/GS/SIF library routine matching updater pad_rpc_command_80000107 by body size and mnemonic sequence (220 bytes).
+00606348 view pad_rpc_command_80000106 Shared GUI/GS/SIF library routine matching updater pad_rpc_command_80000106 by body size and mnemonic sequence (156 bytes).
+006063f0 view run_callback_list Shared GUI/GS/SIF library routine matching updater run_callback_list by body size and mnemonic sequence (84 bytes).
+00606448 view run_callback_slot Shared GUI/GS/SIF library routine matching updater run_callback_slot by body size and mnemonic sequence (176 bytes).
+0060a908 view sif_rpc_init_context Shared GUI/GS/SIF library routine matching updater sif_rpc_init_context by body size and mnemonic sequence (308 bytes).
+0060aa40 view call_sif_rpc Shared GUI/GS/SIF library routine matching updater call_sif_rpc by body size and mnemonic sequence (448 bytes).
+0060ac00 view sif_dma_clear_busy Shared GUI/GS/SIF library routine matching updater sif_dma_clear_busy by body size and mnemonic sequence (24 bytes).
+0060ac18 view sif_dma_complete Shared GUI/GS/SIF library routine matching updater sif_dma_complete by body size and mnemonic sequence (148 bytes).
+0060acb0 view sif_find_rpc_client Shared GUI/GS/SIF library routine matching updater sif_find_rpc_client by body size and mnemonic sequence (84 bytes).
+0060ad08 view sif_rpc_send_request_a Shared GUI/GS/SIF library routine matching updater sif_rpc_send_request_a by body size and mnemonic sequence (172 bytes).
+0060ae48 view sif_rpc_send_request_b Shared GUI/GS/SIF library routine matching updater sif_rpc_send_request_b by body size and mnemonic sequence (96 bytes).
+0060b010 view shutdown_sif_rpc_lite Clear the SIF RPC active flag without tearing down DMA.
+0060b038 view sif_dma_alloc_descriptor Shared GUI/GS/SIF library routine matching updater sif_dma_alloc_descriptor by body size and mnemonic sequence (188 bytes).
+0060b0f8 view sif_dma_next_descriptor Shared GUI/GS/SIF library routine matching updater sif_dma_next_descriptor by body size and mnemonic sequence (48 bytes).
+0060b1d0 view cache_writeback_range Shared GUI/GS/SIF library routine matching updater cache_writeback_range by body size and mnemonic sequence (172 bytes).
+0060b7b8 view sif_rpc_release_transfer Shared GUI/GS/SIF library routine matching updater sif_rpc_release_transfer by body size and mnemonic sequence (108 bytes).
+0060b9c0 view sif_rpc_file_transaction Shared GUI/GS/SIF library routine matching updater sif_rpc_file_transaction by body size and mnemonic sequence (864 bytes).
+0060bd20 view format_string_with_precision Shared GUI/GS/SIF library routine matching updater format_string_with_precision by body size and mnemonic sequence (348 bytes).
+0060be88 view format_output_with_retry Shared GUI/GS/SIF library routine matching updater format_output_with_retry by body size and mnemonic sequence (180 bytes).
+0060bf48 view format_core Shared GUI/GS/SIF library routine matching updater format_core by body size and mnemonic sequence (580 bytes).
+0060c3a0 view buffer_bounds_check Shared GUI/GS/SIF library routine matching updater buffer_bounds_check by body size and mnemonic sequence (20 bytes).
+0060c3b8 view buffer_put_char Shared GUI/GS/SIF library routine matching updater buffer_put_char by body size and mnemonic sequence (80 bytes).
+0060c408 view vsnprintf_bounded Shared GUI/GS/SIF library routine matching updater vsnprintf_bounded by body size and mnemonic sequence (136 bytes).
+0060c8d8 view disable_interrupts Shared GUI/GS/SIF library routine matching updater disable_interrupts by body size and mnemonic sequence (80 bytes).
+0060c928 view enable_interrupts Shared GUI/GS/SIF library routine matching updater enable_interrupts by body size and mnemonic sequence (24 bytes).
+0060c940 view flush_cache_range Shared GUI/GS/SIF library routine matching updater flush_cache_range by body size and mnemonic sequence (124 bytes).
+0060ca70 view copy_bounded_string Shared GUI/GS/SIF library routine matching updater copy_bounded_string by body size and mnemonic sequence (436 bytes).
+0060cc28 view sif_rpc_call Shared GUI/GS/SIF library routine matching updater sif_rpc_call by body size and mnemonic sequence (304 bytes).
+0060cd58 view sif_rpc_call_sync Shared GUI/GS/SIF library routine matching updater sif_rpc_call_sync by body size and mnemonic sequence (60 bytes).
+0060cd98 view sif_rpc_call_async Shared GUI/GS/SIF library routine matching updater sif_rpc_call_async by body size and mnemonic sequence (60 bytes).
+0060ce08 view sif_dma_init Shared GUI/GS/SIF library routine matching updater sif_dma_init by body size and mnemonic sequence (536 bytes).
+0060d020 view sif_dma_shutdown Shared GUI/GS/SIF library routine matching updater sif_dma_shutdown by body size and mnemonic sequence (52 bytes).
+0060d058 view clear_sif_rpc_flag Clear the SIF RPC active flag.
+0060d068 view sif_dma_set_handler Shared GUI/GS/SIF library routine matching updater sif_dma_set_handler by body size and mnemonic sequence (56 bytes).
+0060d0a0 view sif_dma_get_status Shared GUI/GS/SIF library routine matching updater sif_dma_get_status by body size and mnemonic sequence (24 bytes).
+0060d130 view cache_flush_address_range Shared GUI/GS/SIF library routine matching updater cache_flush_address_range by body size and mnemonic sequence (164 bytes).
+0060d1d8 view sif_init_rpc_bind_98e00 Shared GUI/GS/SIF library routine matching updater sif_init_rpc_bind_98e00 by body size and mnemonic sequence (248 bytes).
+0060d4d0 view format_debug_line Shared GUI/GS/SIF library routine matching updater format_debug_line by body size and mnemonic sequence (36 bytes).
+0060d4f8 view log_formatted_line Shared GUI/GS/SIF library routine matching updater log_formatted_line by body size and mnemonic sequence (88 bytes).
+0060d550 view enable_dmac Enable EE DMA channel under interrupt mask.
+0060d5b8 view disable_dmac Disable EE DMA channel under interrupt mask.
+0060d620 view sif_dma_process_pending Shared GUI/GS/SIF library routine matching updater sif_dma_process_pending by body size and mnemonic sequence (220 bytes).
+0060d750 view bind_rpc_service_6 Shared GUI/GS/SIF library routine matching updater bind_rpc_service_6 by body size and mnemonic sequence (208 bytes).
+0060d820 view format_floating_point Shared GUI/GS/SIF library routine matching updater format_floating_point by body size and mnemonic sequence (1484 bytes).
+0060ddf0 view format_floating_point_alt Shared GUI/GS/SIF library routine matching updater format_floating_point_alt by body size and mnemonic sequence (1332 bytes).

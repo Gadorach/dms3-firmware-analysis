@@ -2,7 +2,9 @@
 
 This repository analyzes **DMS3 Flash v2.4 Beta 7 (`2.4b7`)** for the PlayStation 2. The reference console is an **SCPH-39001** reporting DMS hardware `2.0`. The software checks use the archived binaries in an emulator. No hardware was flashed.
 
-**Start with the [function review and test results](review/README.md).** Browse [firmware](review/firmware.c), [settings](review/menu.c), [updater](review/updater.c) and [launcher](review/launcher.c) by name. These are selected Ghidra views. The [executable models](review/behavior.py) cover individual decisions. The [FPGA diagnostic](fpga/diagnostic/) implements a read-only version lookup.
+**Start with the [function review and test results](review/README.md).** Browse [firmware](review/firmware.c), [settings](review/menu.c), [updater](review/updater.c), [launcher](review/launcher.c), the [kernel patch](review/kernel_patch.c), the [resident kernel helper](review/resident.c) and the [IOP HDD helper](review/iop_helper.c) by name. These are Ghidra pseudocode views. The [executable models](review/behavior.py) cover individual decisions.
+
+The [FPGA source, testbench and build driver](fpga/README.md) analyze, simulate and synthesize the archived `dms` entity. GHDL simulation checks 1,436 decrypted kernel-patch bytes, the EELOAD stream prefix, hardware revision `0x39` and a flash command-port read; synthesis emits about 231 KB of generic Verilog. The [standalone FPGA diagnostic](fpga/diagnostic/) implements a read-only version lookup.
 
 **Correction:** The updater checks each byte during programming. Its separate final comparison covers only the first byte. The archived VHDL identifies as `v9` in this release's menu; its exact relationship to the reference chip is unknown.
 
@@ -47,6 +49,7 @@ The menu values reported on the target console match the extracted image exactly
 | `REPORT.md` | Full reverse-engineering report: unpacking chain, image layout, function map, boot modes, config format, FPGA behavior, modification notes |
 | `firmware/` | Original DMS3 firmware update archives (2.0, 2.2, 2.3, 2.4b6, 2.4b7) and `README.md` with hashes |
 | `artifacts/v2.4b7/` | Extracted/decrypted 2.4b7 layers: `UPGRADE.ELF`, `payload.bin`, `fw_full.dec.bin`, `kernel_patch.bin`, `eeload.bin`, `configmenu.rnc.bin`, wrapper ELFs for Ghidra, `readme.txt` |
+| `artifacts/v2.4b7/embedded/` | Extracted kernel patch, resident kernel helper and embedded IOP HDD helper, plus their Ghidra wrapper ELFs |
 | `artifacts/v2.4b6/` | Extracted 2.4b6 layers for comparison with 2.4b7 |
 | `artifacts/v2_3/`, `artifacts/v2_2/` | Extracted `UPGRADE.ELF` and `payload.bin` for 2.3 and 2.2 |
 | `review/` | Named pseudocode, address maps, emulator tests and executable models |
@@ -55,7 +58,7 @@ The menu values reported on the target console match the extracted image exactly
 | `strings/` | Extracted strings from the updater stub and updater payload |
 | `scripts/` | Python scripts to unpack, decrypt, split, wrap as ELF, and decode SCEX bits |
 | `ghidra_scripts/` | Ghidra headless scripts (`DumpDecomp.java`, `SetGP.java`) used to generate the C output |
-| `fpga/DMS3.vhd` | Archived DMS3 FPGA VHDL source (rev 3.9) and its source note |
+| `fpga/` | Archived `DMS3.vhd` (rev 0x39), `tb_dms_core.vhd`, `build.py`, and the standalone `diagnostic/` version reader |
 
 ### Notable analysis artifacts
 

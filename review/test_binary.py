@@ -147,6 +147,26 @@ class BinaryReview(unittest.TestCase):
                                  model.select_boot(keys, saved))
                 self.assertEqual(stores, [(1, model.select_boot(keys, saved)[1])])
 
+    def test_kernel_patch_lzo_matches_eeload(self):
+        # Execute the position-independent decoder straight from the 0x1015C image.
+        # Its stream starts at image offset 0x5A4; the 4-byte length at 0x5A0 is not
+        # part of the LZO stream (see the FPGA stream test in fpga/tb_dms_core.vhd).
+        fw = (ROOT / "fw_full.dec.bin").read_bytes()
+        kp = (ROOT / "kernel_patch.bin").read_bytes()
+        eeload = (ROOT / "eeload.bin").read_bytes()
+        cpu = Uc(UC_ARCH_MIPS, UC_MODE_MIPS64)
+        cpu.ctl_set_cpu_model(UC_CPU_MIPS64_5KC)
+        cpu.mem_map(0x10000, 0x300000)
+        cpu.mem_write(0x1015C, kp)
+        cpu.mem_write(0x200000, fw[0x5A4:0x5A4 + 0xE8A2])
+        cpu.reg_write(SP, 0x180000)
+        cpu.reg_write(RA, 0x170000)
+        cpu.reg_write(A0, 0x200000)
+        cpu.reg_write(A1, 0x82000)
+        cpu.emu_start(0x104DC, 0x170000, count=20000000)
+        self.assertEqual(cpu.reg_read(PC), 0x170000)
+        self.assertEqual(bytes(cpu.mem_read(0x82000, len(eeload))), eeload)
+
     def test_zero_count(self):
         m = Machine("firmware")
         for data in (b"", b"X\0\xff\0", bytes(range(256)), bytes(37)):

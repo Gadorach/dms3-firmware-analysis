@@ -1,0 +1,40 @@
+# VA         scope  symbol  evidence
+a0050040 view resident_return_stub Bare jr ra used as a hook landing pad.
+a0050048 view install_resident_hooks Save original callbacks, install video/boot hooks and syscall 8 trampoline.
+a0050248 view hook_osd_config_set Latch first argument if unset, forward to original callback.
+a0050288 view hook_moduleload_memcard Rewrite moduleload arguments for a path beginning with mc.
+a0050388 view install_video_fix_hook Save original function pointer at callback+8; patch code and display offsets.
+a0050460 view hook_video_setting_query Record mismatch between requested and region mode bits; forward.
+a00504b8 view patch_kernel_video_mode_bytes Search kernel text and store (mode<<5)|0x45 at matched code +5.
+a0050538 view find_kernel_object Scan 0xA0000000 for value 0x80002F80 and return seven words before it.
+a0050580 view find_masked_pattern Generic masked DWORD search used for RAM/ROM patches.
+a00505e8 view hook_module_loader Inspect load arguments for ATAD IRX, save nested callback, delegate.
+a0050848 view patch_iop_security_routines Replace matched IOP routine prologues with jr ra; li v0,0.
+a0050a20 view hook_syscall_transition Track pairs (4,0x10000), (-0x80000000,0), (-0x80000002,1); apply patches.
+a0050ad0 view apply_iop_patches Apply game-loader flag-based IOP/AUTO patches found at runtime.
+a0050c38 view hook_platform_boot_path Dispatch per boot image name: SCUS_973.95, PBPX_952.16, PS1DRV, PS2LOGO.
+a0050e28 view patch_osd_callback_word Find kernel OSD-callback pattern and set halfword at +10 to 0x18e0.
+a0050e90 view patch_psx_boot_osd Patch PSX loader path for SCUS_973.95.
+a00511f8 view patch_psx_boot_pal Patch PSX loader path for PAL region.
+a0051328 view patch_psx_boot_ntsc Patch PSX loader path for NTSC region / PS1DRV.
+a00514e0 view patch_psx_boot_alt Alternative PS1DRV compatibility patch.
+a0051570 view patch_ps2logo Patch PS2LOGO path.
+a0051608 view flush_kernel_cache_hook Call kernel anchor+0x190 (cache sync/flush).
+a0051630 view find_substring_ci Case-insensitive substring search.
+a00516b0 view compare_strings_ci_bounded Case-insensitive bounded string compare.
+a0051778 view ascii_tolower Convert ASCII A-Z to a-z.
+a00517a8 view ascii_toupper Convert ASCII a-z to A-Z.
+a00517d8 view is_ascii_upper Test 'A'..'Z'.
+a00517f8 view is_ascii_lower Test 'a'..'z'.
+a0051818 view string_length NUL-terminated byte string length.
+a0051850 view copy_bytes Forward byte copy loop.
+a0051900 view syscall_8_trampoline Exception/syscall handler installed at vector 8; patches for v1=7 and resets on v1=0x41.
+a0051cb8 view set_debug_breakpoint Program COP0 DAB, DABM and BPC.
+a00526f0 view probe_console_feature Check expansion-bay byte and poll a helper three times.
+a0052770 view validate_boot2_entry Read boot configuration and validate BOOT2 entry syntax.
+a0050000 data syscall_e0_jump Jump instruction to resident code at +0x48.
+a0050014 data resident_settings_region Settings sentinel/storage area.
+a0051e10 data settings_pointer Pointer to 0x80050014 settings block.
+a0051e30 data secrman_signature String searched in IOP memory.
+a0052600 data dms_autoboot_text Embedded DMS3 Auto-boot string.
+a00531d0 data system_cnf_path CD-ROM SYSTEM.CNF path.

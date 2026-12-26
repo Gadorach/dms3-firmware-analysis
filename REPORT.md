@@ -112,18 +112,18 @@ The flash side of the protocol matches `DMS3.vhd`:
 
 ### 4.2 Kernel patch (`kernel_patch.bin`)
 
-This is a position-independent R5900 kernel-mode blob that runs during the BIOS/kernel boot handoff. It does four main things:
+The 1,436-byte patch is loaded at image base **`0x1015C`** (EE physical address / cached alias `0x8001015C`). Its first `0x5C` bytes are 23 MIPS no-op instructions (all write `$zero`); entry is **`0x101B8`**. See [kernel_patch.map](review/kernel_patch.map) and [kernel_patch.c](review/kernel_patch.c).
 
-1. **Locates kernel structures** (`0x10160`): scans uncached kernel RAM at `0xA0000000` for `0x80002F80` and returns a nearby data pointer.
-2. **Pattern-patches the kernel** (`0x102A4`): searches kernel memory for wildcarded instruction sequences and writes small patch values. It also patches a second pattern in BIOS/reset code and copies a 0x20-byte helper stub (`memcpy` entry) to `0xA0050000`.
-3. **Intercepts the normal EELOAD load** (`0x1018C`):
-   - Reads the console region (`0/1/2` = Japan/USA/Europe) from the BIOS area.
-   - Uses the DMS3's BIOS-bus streaming window: while the FPGA is in its `eeload_0` state, successive reads from the BIOS space return successive decrypted flash bytes.
-   - Reads the 4-byte LZO compressed size from the stream, copies that many bytes from the DMS stream to `0x00200000`, and calls its own LZO1X decompressor (`0x10384`) to write the DMS replacement EELOAD at `0x00082000`.
-   - The updater image's `0x05A0` u32 length and `0x05A4` LZO stream are exactly this payload.
-4. **Restores/jumps back** into the kernel boot path at `0x80050000` with the patched EELOAD in place.
+1. **Recovers its base and locates the kernel anchor** (`0x103AC`, `0x102B8`): scans uncached kernel RAM at `0xA0000000` for `0x80002F80` and returns seven words before the match.
+2. **Pattern-patches the kernel and BIOS** (`0x101B8`, `0x103FC`): three wildcarded DWORD-signature tables at `0x1047C`, `0x1049C`, `0x104BC`; writes `0x0401` at one matched halfword, `0x3C100010` at another site, and copies the 32-byte `copy_words_helper` (`0x1045C`) to `0xA0050000`. It calls the anchor callback at `+0x190` twice (`0` and `2`).
+3. **Receives and unpacks the DMS EELOAD** (`0x102E4`):
+   - Maps the console region from bytes at `0xBFC7FF52`: `A -> 1`, `E -> 2`, `R -> 2`, otherwise `0`; writes it to `0xBFC80000`.
+   - Uses the DMS3 BIOS-bus stream at `0xBFC001AD`: while the FPGA is in its `eeload_0` state, successive reads return successive decrypted flash bytes.
+   - Copies the stream to `0x00200000` and calls its own **LZO1X decoder at `0x104DC`** with destination `0x00082000`.
+   - The LZO stream proper begins at image offset **`0x05A4`**; the u32 at `0x05A0` is the compressed size (`0xE8A2`), not part of the LZO data. A Unicorn test executes the real decoder at `0x104DC` and reproduces all 82,376 bytes of `eeload.bin` exactly from `0x05A4`.
+4. **Jumps into the kernel loader at `0x80050000`** with the patch base, matched BIOS site and end pointer (`base + 0x540`).
 
-The patch's LZO depacker is the same byte-oriented LZO1X variant used by `ps2-packer`: literal runs (<17 = literal length, 0 extended), and distance/length classes for short/medium/long matches.
+The decoder is the byte-oriented LZO1X variant used by `ps2-packer`, with `bal`-relative inline helpers at `0x106B8` (zero-run count) and `0x106D4` (literal copy/next-byte fetch). The 0x5C-byte entry sled is deliberate MIPS encodings whose destination is `$zero`; it is code, not high-entropy padding.
 
 ### 4.3 DMS3 EELOAD (`eeload.bin`, loaded at `0x82000`)
 
@@ -184,14 +184,13 @@ Default config in both EELOAD and config menu: all zero except byte 1 = 1 (PSX v
   - The writer stores `u16 = 0`, `u16 = 1`. Both readers also accept `0, 0`. These are distinct from the UI's version `1.1`.
   - 0x80-byte settings structure
 - EELOAD (`0x82528`) validates the magic/version/length, copies the 0x80-byte settings to `0x98840`, and uses byte 2 for default boot.
-- The syscall 0xE0 helper (`0x88968` onward) hooks kernel function pointers. Config byte 0 selects the PS2 video fix:
-  - It sets a PAL/region flag (`0x80052018`) from the console region and applies vertical-offset/video-mode changes.
-  - Mode 2 ("Force PAL") forces mode 3 and PAL offsets.
-  - Mode 3 ("Force NTSC") forces mode 2 and NTSC offsets.
-  - Mode 4 ("PAL60") forces mode 3 with NTSC offsets.
-  - Mode 1 ("Colour Carrier") selects the console-native mode.
-- Config byte 3 enables an additional kernel hook (ATAD auto-patch) that intercepts the kernel's ELF/module load path and runs ATAD-related patching for non-Sony HDDs.
-- A second IOP patch path (`0x89168`) scans IOP memory and rewrites function prologues (`jr ra; li v0,0`) in IOP modules.
+- The syscall 0xE0 body is a **0x3280-byte resident kernel-mode helper** at EELOAD VA `0x88920`, copied to physical `0x50000` (cached alias `0x80050000`, uncached entry `0xA0050000`). The entry trampoline at `+0x00` jumps to `+0x48`; the first `0x48` bytes hold that jump and settings storage. See [resident.map](review/resident.map) and [resident.c](review/resident.c) for all 33 functions:
+  - `install_resident_hooks` saves/replaces kernel callbacks and installs the syscall-8 trampoline (`syscall_8_trampoline`).
+  - `install_video_fix_hook` / `patch_kernel_video_mode_bytes` patch kernel display code and offsets.
+  - `apply_iop_patches`, `patch_iop_security_routines` and `hook_platform_boot_path` patch IOP and boot-loader paths. `EELOAD` also has the simpler inline `secrman_for_cex` patch at `0x82480`.
+  - Config byte 0 selects the PS2 video fix through a PAL/region flag at `0x80052018`: Mode 2 forces PAL mode/offsets; Mode 3 forces NTSC mode/offsets; Mode 4 (PAL60) uses mode 3 with NTSC offsets; Mode 1 selects the console-native mode.
+  - Config byte 3/ATAD flag gates the extra loader hook for non-Sony HDD patching.
+- The embedded **IOP HDD helper** at EELOAD VA `0x8BBA0` (file offset `0x9BA0`, `0x921` bytes, ELF type `0xFF80`, `.iopmod`) has six real routines plus 40 import thunks across `thbase/stdio/sysclib/sysmem/intrman/sifman/sifcmd/cdvdman/atad`. It registers SIF RPC server **`0x1337C0DE`** and handles command 0 (ATAD status), command 1 (HDD sector read, `{count,dest,lba}`, in <=128-sector chunks via ATAD + SIF DMA) and command 2 (ATAD service/flush). See [iop_helper.map](review/iop_helper.map), [iop_helper.c](review/iop_helper.c) and the extracted `artifacts/v2.4b7/embedded/iop_helper.irx`.
 
 ### 4.5 Configuration menu (loaded at `0x600000`)
 
@@ -251,6 +250,10 @@ Main blocks:
    - Commands accepted only when `lock_reg = X"471E"`: read, program (upper block only), sector erase (upper block only), reset.
    - Performs `0xAA/0x55` unlock, `0xA0` byte-program, `0x80/0x30` sector-erase sequences.
 
+### 5.1 Rebuilt source and simulation
+
+[fpga/tb_dms_core.vhd](fpga/tb_dms_core.vhd) and [fpga/build.py](fpga/build.py) now analyze, simulate and synthesize the full `dms` entity with GHDL 6.1.0. The passing regression checks the reset and sync pattern sequences, byte-exact decryption of all 1,436 kernel-patch bytes, the first 16 EELOAD stream bytes, register 10 = `0x39`, and a locked flash read at `0x10000` returning raw `0xB7`. `ghdl --synth --out=verilog dms` produces a 230,766-byte generic netlist. This is generic RTL logic, not a configured ProASIC Plus programming image; the exact commercial device, package, pinout and timing constraints remain unknown. The earlier [fpga/diagnostic](fpga/diagnostic/) version-reader design remains separately synthesized and simulated.
+
 ## 6. Summary of what 2.4b7 does
 
 - Provides a GUI updater with a 64 KiB image check, sector blank checks, per-byte programming checks, and a separate one-byte final comparison.
@@ -301,12 +304,14 @@ Repository layout (all paths relative to the repository root):
 - `decompiled/decomp_configmenu.c` — Ghidra decompilation of the config menu (309 functions)
 - `decompiled/decomp_v2.4b7.c` — Ghidra decompilation of the ps2-packer stub
 - `disassembly/`, `strings/` — objdump and strings outputs
-- `scripts/` — unpack/decrypt/extract helpers; `ghidra_scripts/` — Ghidra scripts
-- `fpga/DMS3.vhd`, `fpga/README.md` — archived FPGA source and its readme
+- `scripts/` - unpack/decrypt/extract helpers; `ghidra_scripts/` - Ghidra scripts
+- `fpga/DMS3.vhd`, `fpga/tb_dms_core.vhd`, `fpga/build.py`, `fpga/README.md` - full RTL source, self-checking bench and GHDL build/synthesis driver
+- `artifacts/v2.4b7/embedded/` - extracted kernel patch, resident helper and IOP HDD module with Ghidra wrappers
+- `review/` - named pseudocode, `.map` files, embedded-component reversals, `behavior.py` models and 20 binary tests (see [review/README.md](review/README.md))
 
 ## 9. Caveats
 
 - The archived VHDL reports **0x39**; HW **2.0** covers `0x33..0x38`. Treat the archive as a different revision. The exact part, board connections, constraints and production build are unverified.
 - The final `0x11BA` bytes of the 64 KB image are high-entropy and not referenced by the code I traced; they are covered by the updater's checksum but their purpose was not identified.
-- Function names in the Ghidra output are synthetic (`FUN_...`); no original symbols were present in the binaries.
+- Original binaries were stripped. Names in `review/` are inferred from behavior and cross-references, except SDK syscall thunks whose names were recovered by Ghidra. The 131 unnamed settings-menu C++ framework internals remain as `FUN_...` in `decompiled/decomp_configmenu.c`.
 - 2.4b7 is a **beta**; its readme warns it may contain bugs. The last stable release is 2.3.

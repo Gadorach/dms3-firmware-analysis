@@ -100,3 +100,104 @@
 0015fa83 data pad_buttons_lo Second active-low button byte.
 0015fa86 data pad_left_x Used to synthesize horizontal D-pad.
 0015fa87 data pad_left_y Used to synthesize vertical D-pad.
+
+00100d98 view draw_status_quad_set Three textured status quads.
+00101038 view draw_prompt_icon_100 Draw 0x100x0x16 prompt texture.
+001010d0 view draw_prompt_icon_e0 Draw 0xe0x0x16 prompt texture.
+00101168 view draw_prompt_icon_120 Draw 0x120x0x16 prompt texture.
+00101200 view draw_prompt_icon_141 Draw 0x141x0x17 prompt texture.
+00101530 view draw_confirm_prompt Yes/No dialog with animated selection marker.
+00102b18 view format_scale_factor_to_float Convert mode enum to float scale (4,2,1,0.5).
+00102c28 view flip_frame_with_packet Select and submit frame packet.
+00102c58 view reset_gs_with_syscall GS reset wrapper with interrupt masking.
+00102ce0 view clear_gs_interrupts Clear GS interrupt state.
+00102d20 view init_gs_dma Reset GS DMA/GIF control registers.
+00102da8 view start_gif_dma_transfer Start a GIF DMA transfer to target address.
+00102dd0 view wait_gif_dma_idle Poll GIF channel busy bit.
+00102e28 view gs_sync_syscall GS sync syscall helper.
+00102e40 view reset_gs_csr Reset GS CSR and sync.
+00103488 view next_power_of_two_texture_bound Round a texture size up to the next power of two.
+00103508 view texture_object_init Initialize a GS texture object.
+001037c0 view reset_texture_cache Clear texture node list.
+001037e8 view find_texture_node Traverse texture nodes using a predicate.
+00103848 view last_texture_node Return the tail texture node.
+00103898 view upload_texture_to_gs Upload texture data through GS packets.
+00103980 view map_texture_format Map texture format enum to GS PSM.
+001039d8 view texture_format_data_offset Map format enum to texture data offset.
+00103ab8 view bind_texture_to_gs Fill a GS texture descriptor.
+00103c38 view reset_gs_packet_queue Reset a GS packet queue pair.
+00103c48 view packet_queue_used Compute packet queue usage offset.
+00103c68 view dump_gs_packet_stats Print GS packet stats.
+00103ce8 view swap_gs_packets_cached Submit current GS packet with cache flush.
+00103d58 view swap_gs_packets_uncached Submit current GS packet without cache flush.
+00103dc8 view submit_gs_packet Advance packet queue and submit GIF DMA.
+00103e08 view allocate_gs_packet Allocate room for a GS packet.
+00104190 view emit_gs_textured_quad_a Emit textured quad through GS packet builder.
+00104280 view emit_gs_textured_quad_b Emit solid/colored quad through GS packet builder.
+00104470 view emit_gs_texture_upload_packet Emit texture upload packet.
+00104718 view emit_gs_textured_quad_c Emit another textured quad primitive.
+00104a98 view emit_gs_textured_quad_d Emit scaled/rotated textured primitive.
+001054e0 view get_gs_frame_buffer Return current GS frame buffer pointer.
+00105500 view set_gs_display_frame Program GS display frame registers.
+00105608 view init_gs_display Initialize GS display and packet templates.
+00105a50 view emit_gs_textured_quad_e Wrapper for textured quad emitter.
+00105fe0 view pad_set_mode_byte Write pad mode byte.
+00106070 view pad_rpc_command_8000010b Send PADMAN command 0x8000010b.
+001060d8 view pad_rpc_command_8000010c Send PADMAN command 0x8000010c.
+00106148 view pad_rpc_stub_return_one Trivial constant-one helper.
+00106150 view pad_rpc_command_80000104 Send PADMAN command 0x80000104.
+001062c0 view pad_rpc_is_ready Check PADMAN query result equals 0x3ffff.
+001062f0 view pad_rpc_set_actuator_fff Send command 0x80000109 with 0xfff.
+00106310 view pad_rpc_set_actuator_zero Send command 0x80000109 with 0.
+00106330 view pad_rpc_command_80000108 Send PADMAN command 0x80000108.
+001063a0 view pad_rpc_command_80000109 Send PADMAN command 0x80000109.
+00106458 view pad_rpc_command_80000102 Send PADMAN command 0x80000102.
+00106510 view pad_rpc_command_80000107 Send PADMAN command 0x80000107 plus 6-byte payload.
+001065f0 view pad_rpc_command_80000106 Send PADMAN command 0x80000106 plus 6-byte payload.
+00106698 view run_callback_list Run queued callbacks from a global list.
+001066f0 view run_callback_slot Run one callback table entry.
+0010686c view memset_vector Vectorized zero/byte fill used for GS and RPC buffers.
+00106b54 view string_length Vectorized NUL-terminated string length.
+00106c90 view sif_rpc_init_context Allocate SIF RPC state and bind service.
+00106f88 view sif_dma_clear_busy Clear busy flag in a SIF DMA descriptor.
+00106fa0 view sif_dma_complete Complete SIF DMA request and signal semaphore.
+00107038 view sif_find_rpc_client Search SIF client list by id.
+00107090 view sif_rpc_send_request_a Send SIF RPC request (flags 0x80000009).
+001071d0 view sif_rpc_send_request_b Send SIF RPC request (flags 0x8000000c).
+00107398 view sif_rpc_tick Drain SIF RPC service tick.
+001073c0 view sif_dma_alloc_descriptor Allocate next free SIF DMA descriptor.
+00107480 view sif_dma_next_descriptor Rotate SIF DMA descriptor ring.
+00107550 view cache_writeback_range Flush/invalidate cache lines over an address range.
+00107850 view sif_rpc_release_transfer Release SIF RPC transfer buffers.
+00107930 view poll_iop_reboot Test and acknowledge SIF flag 0x40000.
+00107970 view sif_rpc_file_transaction Send/receive SIF RPC file transaction.
+00107cd0 view format_string_with_precision Formatting helper for bounded formatter.
+00107e38 view format_output_with_retry Write formatted output through callback with retries.
+00107ef8 view format_core Parse format string and emit through callbacks.
+00108350 view buffer_bounds_check Check whether output buffer has room.
+00108368 view buffer_put_char Append one character to bounded buffer.
+001083b8 view vsnprintf_bounded Bounded printf formatter.
+00108440 view format_global_string_varargs Variadic formatting into global buffer.
+00108538 view flush_cache_range Flush cache range with interrupt masking.
+001085b8 view copy_bounded_string Copy a bounded string or byte buffer.
+00108770 view sif_rpc_call Generic SIF RPC call helper.
+001088a0 view sif_rpc_call_sync Synchronous SIF RPC wrapper.
+001088e0 view sif_rpc_call_async Asynchronous SIF RPC wrapper.
+00108950 view sif_dma_init Initialize SIF DMA state and interrupt handler.
+00108b68 view sif_dma_shutdown Tear down SIF DMA handler.
+00108ba0 view sif_dma_remove_handler Remove SIF DMA handler.
+00108bd0 view sif_dma_set_handler Store SIF DMA handler function/data.
+00108c08 view sif_dma_get_status Read SIF status word by index.
+00108c70 view cache_flush_address_range Flush/invalidate cache lines matching an address range.
+00108d18 view sif_init_rpc_bind_98e00 Bind SIF RPC client at 0x98e00.
+00108ef0 view sif_rpc_send_request Format and send a SIF RPC request.
+00109008 view sif_rpc_send_async_request Send SIF RPC request with immediate argument.
+00109110 view format_debug_line Format a bounded debug line.
+00109138 view log_formatted_line Format into global line buffer and output.
+00109190 view enable_dmac Enable EE DMA channel under interrupt mask.
+001091f8 view disable_dmac Disable EE DMA channel under interrupt mask.
+00109260 view sif_dma_process_pending Drain pending SIF DMA descriptors.
+001093a0 view output_debug_message Send formatted debug message through SIF/DMA.
+001094a8 view bind_rpc_service_6 Bind SIF RPC client for service 6.
+00109578 view format_floating_point Floating point to text conversion helper.
+00109b48 view format_floating_point_alt Alternative floating point conversion helper.

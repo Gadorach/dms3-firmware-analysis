@@ -89,3 +89,66 @@
 00098d00 data hdd_sector_or_result RPC input and response share storage.
 00098d04 data hdd_sector_count RPC input.
 00098d08 data hdd_read_buffer RPC input.
+00082418 view find_masked_words Generic masked DWORD search over range; first match.
+00082f48 label enter_kernel_critical_section Clear Status IE and KSU bits.
+00082f70 label leave_kernel_critical_section Set Status IE and KSU bits.
+00083760 view rnc_get_unpacked_size Read leading size words from an RNC header.
+00083f20 view pad_get_current_buffer Select latest transfer buffer after cache maintenance.
+00084430 view pad_get_mode_byte Read mode byte from current pad buffer.
+00084450 view pad_set_mode_byte Write mode byte into current pad buffer.
+000844e0 view pad_rpc_command_8000010b Send PADMAN command 0x8000010b.
+00084548 view pad_rpc_command_8000010c Send PADMAN command 0x8000010c.
+000845b8 label pad_rpc_stub_return_one Trivial constant-one helper.
+000845c0 view pad_rpc_command_80000104 Send PADMAN command 0x80000104 with four arguments.
+00084678 view pad_rpc_command_80000105 Send PADMAN command 0x80000105 with four arguments.
+00084730 view pad_rpc_is_ready Check PADMAN query result equals 0x3ffff.
+00084760 view pad_rpc_set_actuator_fff Send command 0x80000109 with mode 0xfff.
+00084780 view pad_rpc_set_actuator_zero Send command 0x80000109 with mode 0.
+000847a0 view pad_rpc_command_80000108 Send PADMAN command 0x80000108.
+00084810 view pad_rpc_command_80000109 Send PADMAN command 0x80000109 with three arguments.
+000848c8 view pad_rpc_command_80000102 Send PADMAN command 0x80000102 with four arguments.
+00084980 view pad_rpc_command_80000107 Send PADMAN command 0x80000107 plus six-byte payload.
+00084a60 view pad_rpc_command_80000106 Send PADMAN command 0x80000106 plus six-byte payload.
+00085220 view sif_dma_clear_busy Clear busy flag in a SIF DMA descriptor.
+00085238 view sif_dma_complete Complete a SIF DMA request and signal its semaphore.
+000852d0 view sif_find_rpc_client Search the SIF client list by server id.
+00085328 view sif_rpc_send_request_a Send one SIF RPC request variant; flags 0x80000009.
+00085468 view sif_rpc_send_request_b Send another SIF RPC request variant; flags 0x8000000c.
+00085630 view sif_dma_stop_all Stop SIF DMA handlers and clear active flag.
+00085658 view sif_dma_alloc_descriptor Allocate the next free descriptor under interrupt mask.
+00085718 view sif_dma_next_descriptor Rotate descriptor ring and return next slot.
+00085b60 view file_read_chunks Read a file in chunks no larger than 0x4000 bytes.
+00085ca8 view sif_rpc_release_transfer Release SIF RPC transfer buffers and signal the RPC semaphore.
+00085d40 view sif_rpc_server_entry Enter the SIF RPC service loop.
+00086028 view cpu_disable_interrupts Disable EE interrupts and wait for the status bit to clear.
+00086078 view cpu_enable_interrupts Enable EE interrupts.
+00086090 view flush_cache_range Flush cache lines over an address range with interrupts masked.
+00086400 view sif_rpc_call Generic SIF RPC call helper with mode selector.
+00086530 view sif_rpc_call_sync Synchronous SIF RPC wrapper (mode 0).
+00086570 view sif_rpc_call_async Asynchronous SIF RPC wrapper (mode 1).
+000865e0 view sif_dma_init Initialize SIF DMA descriptors and interrupt handler.
+000867f8 view sif_dma_shutdown Tear down SIF DMA handler and clear active flag.
+00086830 view sif_dma_reset_flag Clear the SIF DMA active flag.
+00086840 view sif_dma_set_handler Store SIF DMA handler function/data.
+00086878 view sif_dma_get_status Read a SIF status word by index.
+000868e0 view cache_flush_address_range Flush/invalidate cache lines matching an address range.
+00086988 view sif_init_rpc_bind_98e00 Bind a SIF RPC client at 0x98e00.
+00086b60 view sif_rpc_send_request Send a SIF RPC request with message formatting.
+00086c80 view sif_rpc_send_async_request Send a SIF RPC request with an immediate argument.
+00086d78 view sif_init_cdvd_bind_996c0 Bind a SIF RPC client at 0x996c0.
+00086e50 view format_string_bounded Format a bounded string into a buffer.
+00086e78 view enable_dmac Enable an EE DMA channel under interrupt mask.
+00086ee0 view disable_dmac Disable an EE DMA channel under interrupt mask.
+00086f48 view sif_dma_process_pending Drain pending SIF DMA descriptors.
+00087080 view sif_init_hdd_bind_996e8 Bind a SIF RPC client at 0x996e8.
+00087150 view sif_rpc_file_transaction Send/receive a SIF RPC file transaction.
+000874b0 view format_string_with_precision Formatting helper used by the bounded formatter.
+00087618 label format_output_with_retry Write bytes through a callback with retry/padding logic.
+000876d8 view format_core Parse a format string and emit through callbacks.
+00087b30 view buffer_bounds_check True when requested write exceeds the output buffer.
+00087b48 view buffer_put_char Append one character when it fits.
+00087b98 view vsnprintf_bounded Bounded printf formatter using buffer callbacks.
+00087c20 view run_callback_list Run queued callbacks from a global list.
+00087c78 view run_callback_slot Run one callback table entry.
+00087d48 view format_floating_point Primary floating-point to text conversion helper.
+00088318 view format_floating_point_alt Alternative floating-point formatting helper.

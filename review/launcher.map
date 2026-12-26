@@ -13,3 +13,14 @@
 01b01f00 data unpacked_entry Passed to ExecPS2.
 01b01f04 data module_count Loop limit.
 01b1b1c8 data chunk_buffer Decoder scratch.
+
+01b00350 label lzo_assert_noop Assertion hook that compiles out to empty return.
+01b00358 label lzo_identity Return the input pointer/word unchanged.
+01b00440 view lzo_decompress_fast Core LZO1X decode variant without safe-range assertions.
+01b006e8 label lzo_test_true_a Constant-true self-test helper A.
+01b006f0 label lzo_test_true_b Constant-true self-test helper B.
+01b00ad8 label lzo_alignment_probe Build misaligned stack values to exercise unaligned accesses.
+01b00b10 label lzo_check_align_result Recognize the expected (-3,-2,-1) alignment result.
+01b00c30 view lzo_decompress_safe_core Range-checked LZO1X decoder used by the safe wrapper.
+01b011b8 view lzo_decompress_safe Safe LZO1X decode wrapper with bounds assertions.
+01b01880 view lzo_compress_checked LZO compression routine with internal asserts.

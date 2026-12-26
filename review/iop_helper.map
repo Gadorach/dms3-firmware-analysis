@@ -1,0 +1,51 @@
+# VA       scope  symbol  evidence
+00000000 view hdd_rpc_install Module entry: initialize RPC/SIF, register server ID 0x1337C0DE with command table.
+00000064 view hdd_rpc_server_init Allocate 512-byte and 64 KiB buffers, register RPC server, start dispatch loop.
+0000012c view hdd_rpc_dispatch Dispatch commands 0, 1 and 2; return 0 for unknown commands.
+000001a0 view hdd_rpc_get_drive_status Command 0: query ATAD status, clear and populate a 32-byte status buffer.
+00000204 view hdd_rpc_read_sectors Command 1: read {sector_count, dest_buffer, lba}; transfer in <=128-sector chunks via ATAD/SIF DMA.
+000002e8 view hdd_rpc_service_sync Command 2: call ATAD service and return the command argument.
+00000324 label thbase_syscall_21 Import thunk, syscall 0x21.
+0000032c label thbase_syscall_23 Import thunk, syscall 0x23.
+00000334 label thbase_syscall_25 Import thunk, syscall 0x25.
+0000033c label thbase_syscall_27 Import thunk, syscall 0x27.
+00000344 label thbase_syscall_04 Import thunk, syscall 0x04.
+0000034c label thbase_syscall_18 Import thunk, syscall 0x18.
+00000354 label thbase_syscall_06 Import thunk, syscall 0x06.
+0000035c label thbase_syscall_14 Import thunk, syscall 0x14.
+00000384 label stdio_syscall_04 Import thunk, syscall 0x04.
+000003a4 label sysclib_syscall_0c Import thunk, syscall 0x0c.
+000003ac label sysclib_syscall_0e Import thunk, syscall 0x0e.
+000003b4 label sysclib_syscall_1e Import thunk, syscall 0x1e.
+000003bc label sysclib_syscall_13 Import thunk, syscall 0x13.
+000003c4 label sysclib_syscall_1b Import thunk, syscall 0x1b.
+000003cc label sysclib_syscall_17 Import thunk, syscall 0x17.
+000003d4 label sysclib_syscall_0b Import thunk, syscall 0x0b.
+000003dc label sysclib_syscall_1d Import thunk, syscall 0x1d.
+000003e4 label sysclib_syscall_20 Import thunk, syscall 0x20.
+000003ec label sysclib_syscall_16 Import thunk, syscall 0x16.
+000003f4 label sysclib_syscall_24 Import thunk, syscall 0x24.
+000003fc label sysclib_syscall_15 Import thunk, syscall 0x15.
+00000404 label sysclib_syscall_08 Import thunk, syscall 0x08.
+00000428 label sysmem_syscall_04 Import thunk, syscall 0x04.
+00000430 label sysmem_syscall_0a Import thunk, syscall 0x0a.
+00000438 label sysmem_syscall_05 Import thunk, syscall 0x05.
+0000045c label intrman_syscall_11 Import thunk, syscall 0x11.
+00000464 label intrman_syscall_12 Import thunk, syscall 0x12.
+00000488 label sifman_syscall_05 Import thunk, syscall 0x05.
+00000490 label sifman_syscall_07 Import thunk, syscall 0x07.
+00000498 label sifman_syscall_08 Import thunk, syscall 0x08.
+000004bc label sifcmd_syscall_0e Import thunk, syscall 0x0e.
+000004c4 label sifcmd_syscall_17 Import thunk, syscall 0x17.
+000004cc label sifcmd_syscall_13 Import thunk, syscall 0x13.
+000004d4 label sifcmd_syscall_11 Import thunk, syscall 0x11.
+000004dc label sifcmd_syscall_16 Import thunk, syscall 0x16.
+00000504 label cdvdman_syscall_16 Import thunk, syscall 0x16.
+00000528 label atad_syscall_04 Import thunk, syscall 0x04.
+00000530 label atad_syscall_05 Import thunk, syscall 0x05.
+00000538 label atad_syscall_08 Import thunk, syscall 0x08.
+00000540 label atad_syscall_09 Import thunk, syscall 0x09.
+00000550 data sector_bounce_buffer 512-byte ATAD sector buffer allocated by hdd_rpc_server_init.
+00000554 data dma_transfer_buffer 64 KiB buffer for ATAD-to-SIF DMA transfers.
+00000560 data rpc_server_object RPC server data structure initialized in .data.
+000005b0 data rpc_command_queue SIF command queue passed to RPC loop.
