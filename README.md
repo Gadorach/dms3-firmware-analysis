@@ -6,6 +6,8 @@ This repository analyzes **DMS3 Flash v2.4 Beta 7 (`2.4b7`)** for the PlayStatio
 
 The [FPGA source, testbench and build driver](fpga/README.md) analyze, simulate and synthesize the archived `dms` entity. GHDL simulation checks 1,436 decrypted kernel-patch bytes, the EELOAD stream prefix, hardware revision `0x39` and a flash command-port read; synthesis emits about 231 KB of generic Verilog. The [standalone FPGA diagnostic](fpga/diagnostic/) implements a read-only version lookup.
 
+**[Open-DMS modern-FPGA replacement design](modern/README.md)** proposes an ECP5-25F board and includes a plaintext (no-LFSR) RTL port, BOM, preliminary pin map/LPF, simulation, and a placed-and-routed ECP5 prototype bitstream (`modern/bitstream/dms_open_25f.bit`) passing 36.864 MHz timing. No physical board has been built or tested yet.
+
 **Correction:** The updater checks each byte during programming. Its separate final comparison covers only the first byte. The archived VHDL identifies as `v9` in this release's menu; its exact relationship to the reference chip is unknown.
 
 It includes the original firmware archives, extracted/decrypted firmware layers, Ghidra decompilations, disassembly/string outputs, unpacking scripts, and the archived DMS3 FPGA VHDL source used to understand the hardware interface and cipher.
@@ -59,6 +61,7 @@ The menu values reported on the target console match the extracted image exactly
 | `scripts/` | Python scripts to unpack, decrypt, split, wrap as ELF, and decode SCEX bits |
 | `ghidra_scripts/` | Ghidra headless scripts (`DumpDecomp.java`, `SetGP.java`) used to generate the C output |
 | `fpga/` | Archived `DMS3.vhd` (rev 0x39), `tb_dms_core.vhd`, `build.py`, and the standalone `diagnostic/` version reader |
+| `modern/` | Open-DMS modern-FPGA design: plaintext RTL, ECP5 pin map/LPF, BOM, simulation, and prototype ECP5 bitstream |
 
 ### Notable analysis artifacts
 

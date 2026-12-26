@@ -1,0 +1,30 @@
+Ref,Qty,Part / Value,Package,Manufacturer,Notes
+U1,1,LFE5U-25F-6BG256C,caBGA256-14x14,Lattice,24k LUT 1.03Mbit RAM ECP5 FPGA
+U2,1,W25Q64JVSSIQ,SOIC-8 208mil,Winbond,64Mbit SPI NOR for ECP5 bitstream
+U3,1,SST39VF010-70-4C-WHE,TSOP-32,Microchip,1Mbit 128Kx8 3.3V parallel NOR; two 64KiB boot banks
+U4,1,TLV62569DBVR,SOT-23-5,Texas Instruments,2A buck 3.3V to 1.1V VCCINT
+U5,1,TLV74325PDBVR,SOT-23-5,Texas Instruments,300mA LDO 3.3V to 2.5V VCCAUX
+L1,1,1.0uH 2A shielded,SRN3015 or equivalent,,-,Buck inductor for U4
+R1,1,10k 1%,0402,,-,U4 feedback top (VCCINT=1.1V)
+R2,1,12k 1%,0402,,-,U4 feedback bottom (VCCINT=1.1V)
+R3,1,100k 1%,0402,,-,U4 enable pull-up to 3.3V
+C1,2,22uF 10V X5R,0805,,-,3.3V input and 1.1V output bulk
+C2,1,10uF 10V X5R,0805,,-,2.5V output bulk
+C3,12,100nF 16V X7R,0402,,-,Per-rail and per-BGA decoupling
+C4,1,1uF 16V X7R,0402,,-,ECP5 VCCAUX/VCCINT local decoupling
+FB1,1,600ohm@100MHz 2A,0603,,-,3.3V input ferrite bead
+TVS1,1,SMF5.0A,SOD-123,,-,Transient suppression on PS2 3.3V input
+D1,1,Green LED,0603,,-,3.3V power indicator with 1k resistor
+D2,1,Amber LED,0603,,-,Activity/status on debug[1] with 1k resistor
+R4,1,1k 1%,0402,,-,Power LED current limit
+R5,1,1k 1%,0402,,-,Status LED current limit
+RN1,6,4x33ohm array,0603 convex,,-,Series termination for 23 PS2 signals (one spare element)
+RN2,2,4x10k array,0603 convex,,-,Pull-ups for control inputs
+R6,1,1k 1%,0402,,-,SCEX pull-up to 3.3V (if not already on console)
+U6-U11,6,TPD4E05U06DQAR,USON-10,,-,4-channel low-capacitance ESD arrays for PS2 signals
+J1,1,2x14 1.27mm header,1.27mm pitch,,-,PS2 interface (28-pin; see interface.md)
+J2,1,2x5 2.54mm JTAG header,2.54mm,,-,ECP5 JTAG/programming
+J3,1,2x6 1.27mm debug header,1.27mm,,-,debug[11:2] plus two GND pins
+TP1-TP8,8,Test point 1mm,,-,3V3 GND 1V1 2V5 DONE PROGRAMN TCK TDO
+H1-H2,2,M1.6 mounting hole,,-,Optional two mounting holes
+PCB,1,4-layer ENIG 30x25mm,1.0mm FR4,,-,Solid GND plane; 6-layer optional for BGA fanout
