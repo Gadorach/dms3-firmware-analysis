@@ -1,5 +1,7 @@
 # DMS3 Flash v2.4 Beta 7 — unpacking and reverse-engineering notes
 
+See the [independent function review](review/README.md) for the named views, corrected global pointer, and binary tests. Results below outside the tested paths are static interpretations. Neither console operation nor a production FPGA build was validated.
+
 Target console: SCPH-39001 (PS2 v7) with an original DMS3 (DMS hardware version reported as **2.0**).  
 Menu reports: PS2 0160 07/02/2002, DMS HW 2.0, DMS Flash **B.7**, DMS Config **1.1**.
 
@@ -80,18 +82,19 @@ The EELOAD is decompressed to `0x00082000` (entry `0x82008`) after the kernel pa
 
 ### 4.1 Updater application
 
-Entry point of the unpacked updater is `0x100000`. Key routines:
+The unpacked updater enters at `0x1025D8`. Startup calls the main routine at `0x100000` via `jal` at `0x1026A8`. Key routines:
 
 - `0x100000`: main GUI/updater loop.
 - `0x101A88`: detects DMS hardware revision by reading DMS register 10 through the BIOS-bus register window (`0x1FC001AD`).
-  - Revision `< 0x3A` (normal DMS3, including **HW 2.0**): flash range `0x10000..0x1FFFF` (64 KB), 4 KB sectors, legacy register protocol.
-  - Revision `0x40` (DMS3 Plus / "4.0"): flash range `0..0x17FFF` (96 KB), direct/XOR register protocol.
+  - Revision `< 0x3A` (including **HW 2.0**): logical range `0x10000..0x1FFFF` (64 KiB), 4 KiB sectors. Revision `0x38` takes a distinct I/O branch within this range.
+  - Revision `0x40` ("4.0"): geometry `0..0x17FFF` (96 KiB). This particular updater image fails its checksum gate at that length. The existence of this branch does not establish compatibility.
 - `0x101C60`: writes a DMS register (register index then value to `0x1FC001AD`).
 - `0x101D08`: reads a flash byte through DMS registers (`0..3` address, `6=0` read command, poll `7`, read `5`) or the direct protocol for HW `0x38/0x40`.
 - `0x101E28`: programs one byte (set address/data, command 1, poll status, read-verify).
-- `0x102010`: erases one 4 KB sector (command 2, poll, blank-check).
-- `0x102368`: erases all sectors in the update range, retrying failed sectors.
-- `0x102418`: full update = erase all sectors, program the image **from the last byte down to the first**, then read-verify every byte; up to four full retries.
+- `0x102010`: sector erase and single-byte probe.
+- `0x102368`: tries each sector up to four times. The separate full-sector blank check at `0x1021A8` determines success.
+- `0x102238`: descending byte order, up to 16 program attempts per byte.
+- `0x102418`: up to four attempts total. Erase failure returns `-1` immediately; persistent programming or final comparison failure returns `-2`. Each byte has an immediate readback check. The later `0x1022C8` comparison receives **one byte** for any nonempty image because `0x102470` converts the length to a boolean in the call's delay slot.
 - `0x102588`: image checksum (sum XOR xor over 32-bit words).
 
 User interaction:
@@ -99,7 +102,7 @@ User interaction:
 - X (Cross) starts the Flash upgrade.
 - L1 + L2 + R1 + R2 starts only the **erase** path (leaves the upgrade block blank; the FPGA then falls back to the factory block).
 - During flashing it prints "Programming Flash..." / "Erasing Flash..." and "DO NOT TURN OFF PS2".
-- The pad is re-initialized through PADMAN RPC around the operation (`FUN_00105E60` is a PADMAN/RPC call, not the flash code).
+- Before the operation the updater closes the pad port (`0x105E60`) and ends the pad session (`0x105C98`).
 
 The flash side of the protocol matches `DMS3.vhd`:
 
@@ -124,16 +127,16 @@ The patch's LZO depacker is the same byte-oriented LZO1X variant used by `ps2-pa
 
 ### 4.3 DMS3 EELOAD (`eeload.bin`, loaded at `0x82000`)
 
-Entry `0x82008`; main is at `0x820C0`. This is the user-visible behaviour of the modchip.
+Entry `0x82008`; main is at `0x820C0`. Startup sets `gp = 0x0009E170` at `0x82058`. Use [the corrected view](review/firmware.c); globals at `0x00A461xx` in the old `_gp` export are mislocated.
 
 Main flow:
 
-1. Reads `rom0:ROMVER`; detects v9+ systems (`0x1FC7FF4F == '0'` and generation > '3') for a different initial module-loading path.
+1. Tests two ROM bytes (`0x1FC7FF4F == '0'` and `0x1FC7FF50 >= '4'`) to choose an empty reboot argument or the UDNL string. This test alone does not identify a motherboard revision.
 2. Initializes video/pad, loads `rom0:SIO2MAN`, `rom0:MCMAN`, `rom0:PADMAN`.
 3. Calls `0x82480`:
    - Scans IOP RAM at `0xBC000000` for the `"secrman_for_cex"` module name signature.
    - If found, patches code near it (`name - 0x2BA0`) to `li v0,1` (a forced-success return), unless already patched. This is a runtime patch of the IOP security-manager module.
-4. Enables the normal pad input path and polls for about `0xB4` iterations for a held button.
+4. Stops on the first successful pad packet, even with no button held. After 180 unsuccessful polls it proceeds with a zero button mask. Negative settings-load results permit retry while waiting; positive results stop retries.
 5. **Boot selection** (from decompiled main, raw PAD bits verified):
    - **Cross** → normal PS2 mode (DMS mode value 6, lower 2 bits = 2)
    - **Circle** → PS1/PSX mode (DMS mode value 1)
@@ -156,7 +159,7 @@ Mode implementations:
   - If neither file exists, displays BootError via `ExecOSD`.
 - **Dev.olution 2** (`0x82850` + `0x82760`):
   - Loads `rom0:ATAD`.
-  - Loads an **embedded, unnamed IOP helper IRX** at EELOAD VA `0x8BBA0` (file offset `0x9BA0`, 0x920 bytes, type `0xFF80`, `.iopmod`, imports `thbase/stdio/sysclib/sysmem/intrman/sifman/sifcmd/cdvdman/atad`).
+  - Loads an **embedded, unnamed IOP helper IRX** at EELOAD VA `0x8BBA0` (file offset `0x9BA0`, length `0x921` from `0x961B8`, type `0xFF80`, `.iopmod`, imports `thbase/stdio/sysclib/sysmem/intrman/sifman/sifcmd/cdvdman/atad`).
   - Uses custom SIF RPC server id `0x1337C0DE` to read the HDD boot payload, checks a header containing `"DMS Technologies - www.dms3.com"`, and executes the HDD boot payload (Dev.olution 2 / HDD Explorer loader).
 - **Fast Boot** (`0x82DD0` + `0x82AD8`):
   - Opens `cdrom:\SYSTEM.CNF;1`, locates `BOOT2`, extracts the path after `=`, strips spaces, appends `;1`, and calls `LoadExecPS2` on it directly. This bypasses OSDSYS.
@@ -178,7 +181,7 @@ Default config in both EELOAD and config menu: all zero except byte 1 = 1 (PSX v
 
 - On disk: `mc0:/DMS3/dms3.conf`, 0x88 bytes:
   - `u32 magic = 0xB00BFACE`
-  - `u16 = 0`, `u16 = 1`
+  - The writer stores `u16 = 0`, `u16 = 1`. Both readers also accept `0, 0`. These are distinct from the UI's version `1.1`.
   - 0x80-byte settings structure
 - EELOAD (`0x82528`) validates the magic/version/length, copies the 0x80-byte settings to `0x98840`, and uses byte 2 for default boot.
 - The syscall 0xE0 helper (`0x88968` onward) hooks kernel function pointers. Config byte 0 selects the PS2 video fix:
@@ -208,13 +211,13 @@ Observed code behaviour:
   4. **ATAD Auto-patch Enabled**: Yes/No
 - Controls (`0x601858`): Up/Down select, Cross cycles/toggles, Start saves.
 - Saving (`0x600E68`): writes the 0x88-byte `mc0:/DMS3/dms3.conf`; if the save/icon is missing it also creates `mc0:/DMS3`, `dms3.icn` (PS2D icon) and `icon.sys`.
-- After saving it prompts for a reset; if no memory card, it shows the warning and continues with defaults.
+- The save path ignores the write result. An open file followed by a short write or write error still produced a success return in emulation. The warning is based on failure to open the settings path, which can also mean a missing file.
 
 This explains the menu values you saw: **Flash B.7** is literally the first byte of the 64 KB flash image, **Config 1.1** is the menu application's built-in config version, and **HW 2.0** is the FPGA revision band `0x33..0x38`.
 
 ## 5. FPGA logic (`DMS3.vhd`, rev 3.9)
 
-The archived `DMS3.vhd` is the FPGA source (Actel ProASIC Plus), revision 3.9. Its header history says rev 3.3 = "v2.0 chip code" and 3.9 is a later variant; your 2.0 hardware's revision byte is in `0x33..0x38`, so the archived source is a close superset rather than the exact bitstream for your chip. It still explains the mechanisms that the updater/EELOAD interact with.
+The archived `DMS3.vhd` declares revision `0x39`. Its header history says rev 3.3 = "v2.0 chip code". The software displays `v9` for `0x39` and `2.0` for `0x33..0x38`. There is no proof of functional equivalence, exact FPGA part, or pin compatibility with the reference board. The PS2 update package supplies software for external flash; it does not supply an FPGA placement and routing project.
 
 Main blocks:
 
@@ -224,7 +227,7 @@ Main blocks:
    - First reads bytes 1..3: checks byte 1 (`0xFF` means erased → use factory block) and decrypts `kp_len` from bytes 2..3.
    - Streams the kernel patch at flash `0x04..`.
    - Then streams the remaining decrypted flash content (the LZO EELOAD stream) on BIOS reads into EE memory (`eeload_0`), until the CPU writes the selected mode to the register window.
-   - `reset_counter` counts boots; after four boots without being cleared it forces `upgrade_valid=0` (factory fallback, matching the "reset 3 times / factory flash" trick).
+   - `reset_counter` counts detected events and is compared with four. Translating that threshold into a number of physical button presses requires hardware evidence.
 
 2. **DMS register interface** (`bios_reg_*` states):
    - The DMS3 snoops BIOS-bus cycles to BIOS address `0x1FC001AD` as a byte-wide register port. Software writes a register index, then reads or writes the register value.
@@ -250,7 +253,7 @@ Main blocks:
 
 ## 6. Summary of what 2.4b7 does
 
-- Provides a GUI updater that checks the 64 KB image checksum, then erases/programs/verifies the upper flash block through the FPGA register port.
+- Provides a GUI updater with a 64 KiB image check, sector blank checks, per-byte programming checks, and a separate one-byte final comparison.
 - Stores an **LFSR-encrypted** 64 KB image containing a kernel patch plus an LZO-compressed replacement EELOAD.
 - The kernel patch hooks the BIOS/kernel boot handoff, streams the replacement EELOAD from flash through the BIOS bus, decompresses it to `0x82000`, and returns to the kernel.
 - The replacement EELOAD:
@@ -303,7 +306,7 @@ Repository layout (all paths relative to the repository root):
 
 ## 9. Caveats
 
-- The archived VHDL is rev **3.9**; your chip reports HW **2.0** (FPGA rev in `0x33..0x38`). Register protocol, LFSR, flash layout, and feature mechanisms match the updater/EELOAD, but the exact 2.0 bitstream could differ in small details.
+- The archived VHDL reports **0x39**; HW **2.0** covers `0x33..0x38`. Treat the archive as a different revision. The exact part, board connections, constraints and production build are unverified.
 - The final `0x11BA` bytes of the 64 KB image are high-entropy and not referenced by the code I traced; they are covered by the updater's checksum but their purpose was not identified.
 - Function names in the Ghidra output are synthetic (`FUN_...`); no original symbols were present in the binaries.
 - 2.4b7 is a **beta**; its readme warns it may contain bugs. The last stable release is 2.3.

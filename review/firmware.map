@@ -1,0 +1,91 @@
+# VA       scope  symbol  evidence
+00082008 view firmware_start BSS clear; startup constructs gp=0x9e170; calls main at 0x820a0.
+000820c0 view firmware_main Boot dispatcher. Ghidra duplicates the port store; there is ONE at 0x822dc. See behavior.py.
+00082480 label apply_iop_boot_adjustment Early IOP operation; purpose not tested here.
+000824e8 view firmware_reset_settings Clear 128 bytes; set PSX video option to one.
+00082528 view firmware_load_settings Reads mc0:/DMS3/dms3.conf. Returns -1 for open/size, 1 for header, 0 for accepted.
+00082610 view apply_osd_language Reads console config and updates region-dependent OSD bits.
+00082720 view run_settings_menu Unpack RNC at 0x8c4d0 to 0x600000 and execute at +8.
+00082760 view load_iop_module_buffer IOP allocation, SIF DMA, module load and release.
+00082818 view count_zero_bytes Counts zero bytes over a signed-length buffer; used by HDD loader.
+00082850 view try_hdd_boot ATAD, helper module, two initial sectors, header and zero count, ExecPS2.
+000829e0 label invoke_syscall_e0 Immediate in v1 before syscall.
+000829f0 label install_resident_helper Copies resident code and transfers three settings; installs syscall.
+00082a88 label invoke_syscall_fb Immediate in v1 before syscall; purpose unresolved.
+00082a98 view show_boot_error BootError arguments and ExecOSD.
+00082ad8 view launch_system_cnf_boot2 Scan the first 2048 bytes of SYSTEM.CNF for BOOT2 and call LoadExecPS2.
+00082ce8 view boot_memory_card Try slash path first, backslash second; dispatch via moduleload.
+00082dd0 view fast_boot_disc Prepare disc and OSD, then try BOOT2; report failure via OSD.
+00082e10 view send_romver_to_drive Convert ROMVER to four bytes for command 0x1a.
+00082ee0 view wait_for_vblank Clear, poll and acknowledge INTC_STAT bit 2.
+00082f28 label read_cpu_status Reads COP0 status.
+00082f38 label write_cpu_status Writes COP0 status.
+00082fa0 view shutdown_boot_pad Close port zero then end pad RPC.
+00082fc0 label init_disc_rpc Binds disc clients and sends initialization request.
+00083158 label send_disc_command Copies request and reply around an RPC.
+00083248 label query_disc_ready Disc readiness polled before opening SYSTEM.CNF.
+000832a0 label open_drive_config First call in OSD config sequence.
+00083368 label close_drive_config Last call in OSD config sequence.
+000833f0 label read_drive_config Copies config records to caller.
+000834a8 view init_hdd_rpc Bind HDD service and set readiness flag.
+00083560 view finish_hdd_rpc Service operation 2, no payload.
+000835b8 view read_hdd_sectors Operation 1: sector, count and destination, 512 bytes per sector.
+00083668 label unpack_rnc_trampoline Jump to 0x83798.
+00083670 view rnc_crc16 Reflected polynomial 0xa001, zero initial value.
+00083798 view unpack_rnc1 RNC header checks, Huffman tables, literal and backreference decoding.
+00083a58 view read_rnc_huffman_table Builds canonical codes from bit lengths.
+00083bb8 view decode_rnc_value Lookup followed by extra bits for larger values.
+00083cc0 view init_rnc_bits Start with 16 bits.
+00083cf8 view resync_rnc_bits Replace high word after literal copy.
+00083d60 view peek_rnc_bits Return masked accumulator.
+00083d70 view drop_rnc_bits Advance and refill when fewer than 16 bits remain.
+00083de0 view take_rnc_bits Peek then drop.
+00083e40 view read_be32 Four-byte big-endian load.
+00083ea0 view read_be16 Two-byte big-endian load.
+00083eb8 view read_le16 Native halfword load.
+00083ed0 view reverse_low_bits Exchange opposing bits of Huffman code.
+00083f88 label init_pad_rpc Called before opening port zero.
+00084108 label end_pad_rpc Second shutdown call.
+00084190 label open_pad_port Port, slot and transfer buffer.
+000842d0 label close_pad_port Paired with open.
+00084380 label read_pad_packet Output supplies button bytes 2 and 3.
+000843c8 label get_pad_state State 2 or 6 permits read.
+00084b08 label copy_bytes Buffer copies in settings and module loads.
+00084bb4 label fill_bytes Destination, byte, count.
+00084c60 label compare_bounded_strings Zero result accepts HDD header.
+00084f28 label bind_sif_rpc Establish client by service ID.
+00085060 label call_sif_rpc Client, opcode and request/response buffers.
+000854c8 label init_sif_rpc Called around IOP reboot.
+00085608 label shutdown_sif_rpc Called before handoff and reset.
+00085860 label sync_dma_buffer Used before SIF DMA.
+00085910 label file_open Path and mode, negative on error.
+000859d8 label file_close Descriptor only.
+00085a60 label file_read Descriptor, buffer, length.
+00085c00 label file_seek End then rewind for config length check.
+00085d18 label load_iop_module_path Invoked on SIO2MAN, MCMAN, PADMAN and ATAD.
+00085d68 label start_iop_module_buffer Invoked after DMA.
+00085d88 label reset_iop_heap_client_state Clears state before allocation.
+00085d98 label allocate_iop_memory Size to IOP address.
+00085e10 label free_iop_memory Release after module load.
+00085e98 view request_iop_reboot SIF reset packet containing optional boot string.
+00085fa0 view poll_iop_reboot Test and acknowledge SIF flag 0x40000.
+00085fe0 label format_string Used with ROMVER format string.
+00086110 label copy_bounded_string Copies capped reboot argument.
+000862c4 label string_length Limits reboot argument to 80 bytes.
+00087d28 label runtime_init_once Guards initialization with a global flag.
+00096184 data use_empty_reboot_args Selects empty string instead of UDNL.
+000961b4 data hdd_rpc_initialized Tested by operations 1 and 2.
+000961b8 data hdd_module_bytes Size passed to module buffer loader.
+00096200 data firmware_bss_start First startup clear address.
+00096380 data firmware_argc Startup argument count.
+00096654 data hdd_rpc_server Bound client server field.
+000985e4 data hdd_start_sector Second read LBA.
+000985e8 data hdd_payload_bytes Rounded for read, exact for count.
+000985ec data expected_zero_bytes Compared to count_zero_bytes result.
+000985f0 data hdd_destination Buffer passed to second read.
+000985f4 data hdd_entry First ExecPS2 argument.
+00098841 data psx_video_fix Default 1.
+00098842 data saved_boot_mode Settings byte 2.
+00098d00 data hdd_sector_or_result RPC input and response share storage.
+00098d04 data hdd_sector_count RPC input.
+00098d08 data hdd_read_buffer RPC input.

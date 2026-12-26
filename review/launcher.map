@@ -1,0 +1,15 @@
+# VA       scope  symbol  evidence
+01b00008 view launcher_start Startup code passes arguments to launcher.
+01b00128 label launcher_noop Empty return.
+01b00130 view unpack_modules_and_execute Walk module descriptors and call ExecPS2.
+01b00200 view unpack_module_chunks Copy stored chunks or decompress, stop at zero length.
+01b00600 label copy_bytes Used for scratch buffer and uncompressed chunks.
+01b006b0 label fill_bytes Used for BSS.
+01b00360 label alignment_padding Round address up to requested multiple; EE MULT at 0x1b003a8.
+01b006f8 label lzo_memory_self_test Fill, compare and pointer alignment tests.
+01b009a0 label lzo_runtime_self_test Byte order, integer and memory tests.
+01b00b50 label check_lzo_abi Checks version and type widths before unpack.
+01b01350 label decompress_lzo1x Used for smaller stored chunks; output size checked by caller.
+01b01f00 data unpacked_entry Passed to ExecPS2.
+01b01f04 data module_count Loop limit.
+01b1b1c8 data chunk_buffer Decoder scratch.

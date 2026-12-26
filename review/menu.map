@@ -1,0 +1,92 @@
+# VA       scope  symbol  evidence
+00600008 view menu_start BSS clear and gp=0x645bf0; calls menu main.
+00600118 view menu_main Initialization, frame loop and pad shutdown.
+00600160 view init_menu Probe, reboot IOP, load ROM modules and initialize UI.
+00600210 view configure_menu_video 512 by 448 with region-dependent offsets.
+006002c0 view menu_frame_loop Virtual draw and input callbacks while active.
+00600360 view init_menu_graphics Textures and font.
+00600400 view create_settings_screen Allocates and initializes screen object.
+00600458 label present_menu_frame End of each frame.
+00600488 label draw_menu_background Draws behind active component.
+00600580 label draw_dialog_panel Behind save and restart messages.
+006006d0 label draw_settings_panel Behind settings rows.
+00600820 view sample_pad_edges Reports held and newly pressed masks.
+00600878 view open_menu_pad Creates controller object and opens port.
+00600958 view read_menu_buttons Inverts digital bits and converts analog stick directions.
+00600a68 view init_menu_pad Initializes pad library and controller object.
+00600ad0 view clear_settings_buffers Clear 128-byte settings and 136-byte disk record.
+00600b10 view menu_reset_settings Set only PSX video option.
+00600b48 view load_or_create_settings Missing, wrong length or rejected header leads to save attempt.
+00600c68 view encode_icon_title Converts title characters into two-byte codes.
+00600d00 view create_save_icons Directory, dms3.icn and icon.sys.
+00600e68 view save_settings Writes header 0xb00bface, 0, 1 and 128 data bytes. Write count unchecked.
+00600f38 view init_settings_screen ROMVER and version labels, then config load.
+00601228 view settings_open_failed True on open error, not a physical card probe.
+00601260 view refresh_setting_labels Converts four stored bytes into four menu rows.
+00601430 view advance_settings_screen Save, fade, warning and reset states.
+00601858 view handle_settings_input Third argument is newly pressed mask. Row order differs from disk order.
+006019c0 view draw_settings_screen Four rows plus version panel.
+00601bf0 view draw_saving_message Saving settings.
+00601cb0 view draw_reset_message Reset prompt.
+00601d70 view draw_card_warning Missing card or failed save.
+00601f80 label delay_iterations Count down to zero.
+00602028 view detect_menu_geometry Wait for two matching revision reads, then select geometry.
+006020d8 label write_chip_register Two byte writes.
+00602138 label read_chip_register Register selection followed by byte read.
+006021a0 label read_flash_byte Used by version display.
+006022c0 label prepare_flash_access Setup before version reads.
+00602318 label scan_iop_before_probe IOP scan prior to register access.
+00602478 label enable_display GS PMODE and active flag.
+006024b0 label prime_display_buffers Calls swap twice.
+006024d0 label set_display_mode_flag Controls GS PMODE selection.
+006024e0 label init_display Receives display geometry.
+006027f0 label wait_for_vsync Polls GS CSR bit 3.
+00602b60 label choose_video_standard E maps to 3, otherwise 2.
+00602bd8 label draw_formatted_text Settings labels and messages.
+00603778 label init_texture_from_asset Parses dimensions and format.
+006038c0 label init_font_texture Additional data for font rendering.
+00605658 label draw_solid_rectangle Used for selection bar and separator.
+00605870 label init_pad_rpc Binds pad service.
+00605a78 label open_pad_port Initializes aligned transfer area.
+00605bb8 label close_pad_port RPC 0x8000010d.
+00605c68 label read_pad_packet Fills button state buffer.
+00605cb0 label get_pad_state States 2 and 6 accepted.
+00605f60 label set_pad_mode Called on connect.
+006064f8 label runtime_init_once Guards initialization with a global flag.
+00608ca8 label allocate_object Allocates storage for GUI objects.
+0060a2d0 label copy_bytes Config payload and icon copies.
+0060a37c label fill_bytes Clears settings.
+0060a428 label append_string Appends boot choice and ROMVER.
+0060a554 label copy_string Menu label copies.
+0060a688 label string_length Icon title length.
+0060aea8 label init_sif_rpc Around reboot.
+0060afe8 label shutdown_sif_rpc Before reboot.
+0060b280 label file_open Config and icon paths.
+0060b348 label file_close Descriptor only.
+0060b3d0 label file_read ROMVER and settings reads.
+0060b570 label file_write Settings and icon writes.
+0060b678 label file_seek End then rewind.
+0060b720 label make_directory mc0:/DMS3.
+0060b828 label load_iop_module_path Loads three ROM modules.
+0060b878 label request_iop_reboot UDNL boot string.
+0060b980 label poll_iop_reboot Loop until ready.
+0060c490 label print_diagnostic Formatted panic messages.
+0060c4d8 label format_string Date and version formatting.
+0060c710 label allocate_aligned_memory Aligned controller transfer area.
+0060f404 data display_width 512.
+0060f408 data display_height 448.
+0060f40c data display_x Region dependent.
+0060f410 data display_y Region dependent.
+0060f560 data text_alpha Updated by fade animation.
+0060f7f8 data ps2_video_fix Settings byte 0.
+0060f7f9 data psx_video_fix Settings byte 1.
+0060f7fa data saved_boot_mode Settings byte 2.
+0060f7fb data atad_auto_patch Settings byte 3.
+0063dc08 data previous_buttons Used to detect rising edges.
+0063dc10 data current_screen Object used by frame loop.
+0063dc14 data pad_context Port state.
+0063dc64 data hardware_revision Register 10 value.
+0063dc6c data icon_file_bytes Write length of dms3.icn.
+0063dc88 data sector_bytes Set by revision detection.
+0063dc90 data update_bytes Set by revision detection.
+0063dc94 data update_base Set by revision detection.

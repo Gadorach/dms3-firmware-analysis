@@ -1,6 +1,10 @@
 # DMS3 PS2 Modchip Firmware — Reverse Engineering & Decompilation
 
-This repository contains a preservation-oriented analysis of the **DMS3** PlayStation 2 modchip, focused on its last public firmware release, **DMS3 Flash v2.4 Beta 7 (`2.4b7`)**, tested/analyzed against an original DMS3 (hardware version 2.0) in an **SCPH-39001** (PS2 v7).
+This repository analyzes **DMS3 Flash v2.4 Beta 7 (`2.4b7`)** for the PlayStation 2. The reference console is an **SCPH-39001** reporting DMS hardware `2.0`. The software checks use the archived binaries in an emulator. No hardware was flashed.
+
+**Start with the [function review and test results](review/README.md).** Browse [firmware](review/firmware.c), [settings](review/menu.c), [updater](review/updater.c) and [launcher](review/launcher.c) by name. These are selected Ghidra views. The [executable models](review/behavior.py) cover individual decisions. The [FPGA diagnostic](fpga/diagnostic/) implements a read-only version lookup.
+
+**Correction:** The updater checks each byte during programming. Its separate final comparison covers only the first byte. The archived VHDL identifies as `v9` in this release's menu; its exact relationship to the reference chip is unknown.
 
 It includes the original firmware archives, extracted/decrypted firmware layers, Ghidra decompilations, disassembly/string outputs, unpacking scripts, and the archived DMS3 FPGA VHDL source used to understand the hardware interface and cipher.
 
@@ -32,7 +36,7 @@ The menu values reported on the target console match the extracted image exactly
 | Menu item | Reported | Why |
 |---|---|---|
 | DMS Hardware Version | `2.0` | FPGA revision byte is in `0x33..0x38`; uses the normal `< 0x3A` DMS3 path |
-| DMS Flash Version | `B.7` | First byte of the 64 KB encrypted image is `0xB7`, displayed as `%1X.%1X` |
+| DMS Flash Version | `B.7` | First byte of the 64 KB image is `0xB7`, displayed as `%X.%X` |
 | DMS Config Version | `1.1` | Hardcoded in the config-menu application |
 | PS2 Version | `0160 07/02/2002` | Read from `rom0:ROMVER` |
 
@@ -45,7 +49,8 @@ The menu values reported on the target console match the extracted image exactly
 | `artifacts/v2.4b7/` | Extracted/decrypted 2.4b7 layers: `UPGRADE.ELF`, `payload.bin`, `fw_full.dec.bin`, `kernel_patch.bin`, `eeload.bin`, `configmenu.rnc.bin`, wrapper ELFs for Ghidra, `readme.txt` |
 | `artifacts/v2.4b6/` | Extracted 2.4b6 layers for comparison with 2.4b7 |
 | `artifacts/v2_3/`, `artifacts/v2_2/` | Extracted `UPGRADE.ELF` and `payload.bin` for 2.3 and 2.2 |
-| `decompiled/` | Ghidra decompiler output (C) for the ps2-packer stub, updater, kernel-adjacent EELOAD, and config menu |
+| `review/` | Named pseudocode, address maps, emulator tests and executable models |
+| `decompiled/` | Historical Ghidra dumps; the old EELOAD `_gp` export used an incorrect global pointer. Prefer `review/firmware.c` for the reviewed functions. |
 | `disassembly/` | `objdump` disassembly for the stub, updater, decrypted flash image, EELOAD, and config menu |
 | `strings/` | Extracted strings from the updater stub and updater payload |
 | `scripts/` | Python scripts to unpack, decrypt, split, wrap as ELF, and decode SCEX bits |

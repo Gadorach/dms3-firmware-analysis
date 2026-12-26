@@ -1,0 +1,102 @@
+# VA       scope  symbol  evidence
+00100000 view updater_main Image check, UI loop, action dispatch, status screen. Called from startup.
+00100390 view init_updater Probe hardware then initialize IOP, graphics, pad.
+00100440 view configure_updater_video 512 by 448 with region-dependent offsets.
+001004f0 view load_controller_modules SIO2MAN and PADMAN.
+00100530 view open_updater_pad Opens port and polls state before requesting pad mode.
+001005f8 view poll_update_action Held shoulders override rising edge of Cross.
+00100728 view build_version_labels ROMVER, hardware band, current flash and updater version.
+00100a68 view refresh_flash_label Fall back to address zero if first read is 0xff.
+00100ac0 view init_updater_graphics Initializes textures, font, text styles and version labels.
+00100b98 view present_updater_frame Submit, wait for vertical sync, swap.
+00100bc8 view draw_updater_background Updates scrolling texture coordinates.
+00100ee8 label draw_panel Used behind title and versions.
+00101298 view show_fatal_error Fatal Error string and display loop.
+00101930 view draw_updater_versions DMS Flash Updater title, separator and four version lines.
+00101a88 view detect_flash_geometry Register 10, size, sector size and logical base; unknown base is -1.
+00101b10 label read_cpu_status COP0 status.
+00101b20 label write_cpu_status COP0 status.
+00101b30 label select_kernel_mode Clears KSU bits.
+00101b58 label select_user_mode Sets KSU to user.
+00101b88 label delay_iterations Count down to zero.
+00101bb8 label write_direct_register Index/data writer used by direct branch.
+00101c60 label write_chip_register Index/data writer.
+00101cb0 label read_chip_register Select then read one byte.
+00101d08 label read_flash_byte Revision-dependent read.
+00101e28 label program_and_check_byte Compares readback against requested byte.
+00102010 label erase_and_probe_sector Tests one byte; full blank check belongs to caller.
+001021a8 view check_erased_range Reads ascending bytes; stores first mismatch.
+00102238 view program_range_descending Up to 16 attempts per byte, last byte first.
+001022c8 view compare_flash_range Honors explicit length; records mismatch address.
+00102368 view erase_and_blank_check Up to four attempts per sector, based on blank check.
+001023f0 label prepare_flash_access Register setup.
+00102418 view run_update_attempts Four total attempts; caller converts final compare length to boolean.
+001024a8 label scan_iop_before_probe IOP scan prior to register access.
+00102550 view get_failure_detail Return saved diagnostic word.
+00102558 label clear_iop_first_page Clears 4096 bytes.
+00102588 view compute_image_check Sum modulo 2^32 XOR wordwise XOR; ignores partial word.
+001025d8 view updater_start Runtime entry, gp=0x1678f0, calls main at 0x1026a8.
+00102720 label enable_display Sets GS PMODE and active flag.
+00102758 label prime_display_buffers Two successive swaps.
+00102778 label set_display_mode_flag Controls GS PMODE selection.
+00102788 label init_display Receives display geometry.
+001028f0 label select_display_buffer Updates GS display frame address.
+00102a78 label submit_frame Calls packet routine with global frame buffer.
+00102a98 view wait_for_vsync Polls GS CSR bit 3.
+00102ae0 view swap_frame_buffers Toggles index with XOR 1.
+00102e08 view choose_video_standard E maps to 3, otherwise 2.
+00102e80 label draw_formatted_text Used for prompts and labels.
+001035b8 label prepare_texture Called before texture drawing.
+00103a20 label init_texture_from_asset Parses dimensions and pixel format.
+00103b68 label init_font_texture Additional data for font rendering.
+00104cc8 label emit_textured_sprite Fixed-point coordinates.
+00104de0 label draw_textured_sprite Converts pixels to fixed point.
+00105098 label emit_background_quad Frame packet for background.
+001055c0 label select_frame_packet Chooses between two buffers.
+00105900 label draw_separator Draws thin bar under title.
+00105ab0 label latest_pad_sample Selects newer of two transfer buffers.
+00105b18 label init_pad_rpc Called before opening port.
+00105c98 label end_pad_rpc Called after closing port.
+00105d20 label open_pad_port Paired with close.
+00105e60 view close_pad_port RPC 0x8000010d, clears port state.
+00105f10 view read_pad_packet Copies packet data and returns length.
+00105f58 view get_pad_state Returns adjusted connection state.
+00105fc0 label get_pad_request_state Byte 5 of latest pad sample.
+00106208 label set_pad_mode Requested when port stable.
+001067a0 label runtime_init_once Guards initialization with a global flag.
+001067c0 label copy_bytes Used for packet and UI style copies.
+00106918 label append_string Appends ROMVER date text.
+00106a44 label copy_string Copies hardware labels.
+00106dc8 label call_sif_rpc Pad client request and response.
+00107230 label init_sif_rpc Around IOP initialization.
+00107370 label shutdown_sif_rpc Before reboot.
+00107600 label file_open ROMVER read path.
+001076c8 label file_close ROMVER descriptor.
+00107750 label file_read Reads 16 ROMVER bytes.
+001078c0 label load_iop_module_path SIO2MAN and PADMAN.
+001078e0 label reboot_iop_and_wait Requests reset and polls completion.
+00108488 label format_string Formats status, dates and versions.
+001084d0 label disable_interrupts DI and status check.
+00108520 label enable_interrupts EI and status check.
+0010adfc data expected_image_check Compared with computed value.
+0010ae00 data image_version First byte of update block.
+0011ae04 data display_width 512.
+0011ae08 data display_height 448.
+0011ae0c data display_x Region dependent.
+0011ae10 data display_y Region dependent.
+0011b180 data text_alpha Version panel.
+0015f818 data display_buffer_index Alternates each frame.
+0015f904 data previous_buttons Used for rising edge of Cross.
+0015f908 data pad_connected Tracks first connected frame.
+0015f960 data scroll_x Texture offset.
+0015f964 data scroll_y Texture offset.
+0015f98c data flash_failure_detail Diagnostic word.
+0015f990 data hardware_revision Revision byte.
+0015fa00 data sector_bytes Erase stride.
+0015fa08 data update_bytes Checksum and program length.
+0015fa0c data update_base Logical base address.
+0015fa81 data pad_type Packet mode and length.
+0015fa82 data pad_buttons_hi First active-low button byte.
+0015fa83 data pad_buttons_lo Second active-low button byte.
+0015fa86 data pad_left_x Used to synthesize horizontal D-pad.
+0015fa87 data pad_left_y Used to synthesize vertical D-pad.
