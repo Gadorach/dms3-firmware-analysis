@@ -7,6 +7,8 @@ import java.util.HashSet;
 import ghidra.app.decompiler.DecompInterface;
 import ghidra.app.script.GhidraScript;
 import ghidra.program.model.listing.Function;
+import ghidra.program.model.listing.FlowOverride;
+import ghidra.program.model.listing.Instruction;
 import ghidra.program.model.symbol.SourceType;
 
 public class ExportReview extends GhidraScript {
@@ -20,6 +22,16 @@ public class ExportReview extends GhidraScript {
         for (String line : Files.readAllLines(Path.of(args[0]))) {
             if (line.isBlank() || line.startsWith("#")) continue;
             String[] row = line.split("\\s+", 4);
+            if (row.length == 4 && row[1].equals("return")) {
+                // Explicitly mark an indirect return (for example `jr t4`, where t4
+                // holds the original ra across inline bal helpers) so the decompiler
+                // does not attempt to recover a jump table at that instruction.
+                Instruction insn = getInstructionAt(toAddr(Long.parseLong(row[0], 16)));
+                if (insn == null || !names.add(row[2]))
+                    throw new IllegalArgumentException(line);
+                insn.setFlowOverride(FlowOverride.RETURN);
+                continue;
+            }
             if (row.length == 4 && row[1].equals("data")) {
                 if (!names.add(row[2]) || globals.put(row[0], row[2]) != null)
                     throw new IllegalArgumentException(line);

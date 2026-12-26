@@ -14,5 +14,6 @@
 0001049c data patch_pattern_2 Search signature: four value/mask pairs.
 000104bc data patch_pattern_3 Search signature: four value/mask pairs.
 000104dc view unpack_lzo1x Position-independent LZO1X decoder; inline bal helpers copy literals.
+000106b0 return lzo_decode_return jr t4: t4 saved the original ra at 0x104DC; mark as a return, not a jump table.
 000106b8 label count_zero_run Consume zeros, adding 255 per zero, return next nonzero byte.
 000106d4 label copy_literals Copy t0 bytes and advance t5; returns the next input byte in t0.

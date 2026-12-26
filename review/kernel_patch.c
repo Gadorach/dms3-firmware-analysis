@@ -141,14 +141,11 @@ void unpack_lzo1x(byte *param_1,int param_2)
   uint uVar4;
   ulong uVar5;
   long lVar6;
-  long lVar7;
-  int iVar8;
-  long lVar9;
-  int unaff_retaddr;
+  int iVar7;
+  long lVar8;
 
-  lVar6 = (long)unaff_retaddr;
-  lVar7 = 0;
-  lVar9 = (long)param_2;
+  lVar6 = 0;
+  lVar8 = (long)param_2;
   lVar3 = (long)(int)(param_1 + 1);
   if (0x10 < *param_1) {
     copy_literals();
@@ -168,7 +165,7 @@ void unpack_lzo1x(byte *param_1,int param_2)
       copy_literals();
       pbVar2 = pbVar1 + 1;
       if (0xf < uVar5) goto LAB_00010588;
-      copy_literals((int)lVar9 + (((int)lVar7 + -0x801) - ((uint)uVar5 >> 2)) + (uint)*pbVar2 * -4);
+      copy_literals((int)lVar8 + (((int)lVar6 + -0x801) - ((uint)uVar5 >> 2)) + (uint)*pbVar2 * -4);
       uVar5 = (ulong)*pbVar1 & 3;
       lVar3 = (long)(int)(pbVar1 + 2);
     } while ((*pbVar1 & 3) == 0);
@@ -176,28 +173,25 @@ void unpack_lzo1x(byte *param_1,int param_2)
     while( true ) {
       pbVar2 = (byte *)((int)lVar3 + 1);
 LAB_00010588:
-      iVar8 = (int)lVar7;
+      iVar7 = (int)lVar6;
       uVar4 = (uint)uVar5;
       if (uVar5 < 0x40) {
         if (uVar5 < 0x20) {
           if (uVar5 < 0x10) {
             pbVar1 = pbVar2 + 1;
-            iVar8 = ((iVar8 + -1) - (uVar4 >> 2)) + (uint)*pbVar2 * -4;
+            iVar7 = ((iVar7 + -1) - (uVar4 >> 2)) + (uint)*pbVar2 * -4;
           }
           else {
-            iVar8 = iVar8 + (uVar4 & 8) * -0x800;
+            iVar7 = iVar7 + (uVar4 & 8) * -0x800;
             if ((uVar5 & 7) == 0) {
               count_zero_run();
             }
-            iVar8 = (iVar8 - (uint)(*pbVar2 >> 2)) + (uint)pbVar2[1] * -0x40;
+            iVar7 = (iVar7 - (uint)(*pbVar2 >> 2)) + (uint)pbVar2[1] * -0x40;
             pbVar1 = pbVar2 + 2;
-            if (lVar7 == iVar8) {
-                    /* WARNING: Could not recover jumptable at 0x000106b0. Too many branches */
-                    /* WARNING: Treating indirect jump as call */
-              (*(code *)lVar6)();
+            if (lVar6 == iVar7) {
               return;
             }
-            iVar8 = iVar8 + -0x4000;
+            iVar7 = iVar7 + -0x4000;
           }
         }
         else {
@@ -205,14 +199,14 @@ LAB_00010588:
             count_zero_run();
           }
           pbVar1 = pbVar2 + 2;
-          iVar8 = (((int)lVar7 + -1) - (uint)(*pbVar2 >> 2)) + (uint)pbVar2[1] * -0x40;
+          iVar7 = (((int)lVar6 + -1) - (uint)(*pbVar2 >> 2)) + (uint)pbVar2[1] * -0x40;
         }
       }
       else {
         pbVar1 = pbVar2 + 1;
-        iVar8 = ((iVar8 + -1) - (uVar4 >> 2 & 7)) + (uint)*pbVar2 * -8;
+        iVar7 = ((iVar7 + -1) - (uVar4 >> 2 & 7)) + (uint)*pbVar2 * -8;
       }
-      copy_literals((int)lVar9 + iVar8);
+      copy_literals((int)lVar8 + iVar7);
       uVar5 = (ulong)pbVar1[-2] & 3;
       lVar3 = (long)(int)pbVar1;
       if ((pbVar1[-2] & 3) == 0) break;
