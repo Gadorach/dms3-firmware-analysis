@@ -118,7 +118,7 @@ The self-checking [sim/tb_dms_open.vhd](sim/tb_dms_open.vhd) verifies:
 - register 10 returns `0x39`;
 - a locked flash command read at `0x10000` returns `0xB7`.
 
-The synthesized generic netlist (`dms_open_generic.v`, 162,963 bytes) is checked into `modern/`. The GHDL-to-Yosys cleanup pass is built into `modern/sim/build.py` (source-attribute stripping, X literal normalization, and wrapping one GHDL-generated two-statement `always @*` block). The full open flow has been exercised successfully for the proposed part:
+The synthesized generic netlist (`dms_open_generic.v`, 160,753 bytes) is checked into `modern/`. The GHDL-to-Yosys cleanup pass is built into `modern/sim/build.py` (source-attribute stripping, X literal normalization, and wrapping one GHDL-generated two-statement `always @*` block). The full open flow has been exercised successfully for the proposed part:
 
 - Yosys 0.72 `synth_ecp5 -top dms_open`
 - nextpnr-ecp5 0.11.1 `--25k --package CABGA256 --speed 6 --freq 36.864`

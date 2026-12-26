@@ -76,6 +76,7 @@ def main() -> None:
         # Wrap that exact two-assignment form for Verilog-2005 frontends.
         txt = re.sub(r'(?m)^([ \t]*)always @\*\n([ \t]*[A-Za-z_]\w* = [^\n]*\n[ \t]*[A-Za-z_]\w* = [^\n]*;)$',
                      r'\1always @* begin\n\2\n\1end', txt)
+        txt = "\n".join(line.rstrip() for line in txt.splitlines())
         net = (txt.rstrip() + "\n").encode()
         if b"module dms_open" not in net or b"src=" in net:
             raise SystemExit("bad synthesized Verilog")
